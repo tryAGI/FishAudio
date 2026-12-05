@@ -57,6 +57,27 @@ namespace FishAudio
         public global::FishAudio.AgentSessionSummaryEndReason? EndReason { get; set; }
 
         /// <summary>
+        /// How the conversation went, derived from `status` and `end_reason`. Current values: `active` is still going; `resolved` ended normally, which does not mean the caller's problem was solved; `escalated` was transferred to a person; `missed` is a call nobody connected to, or one the caller left before the agent started; `error` is a conversation the platform ended because something failed. New values may be added, so treat an unknown value as a status you do not recognise rather than an error. Filter the list with `conversation_status`, which accepts only the values above.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("conversation_status")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string ConversationStatus { get; set; }
+
+        /// <summary>
+        /// Why an inbound phone call was refused before entering a session (when end_reason is call_rejected). Null on all other sessions.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("rejection_reason")]
+        public global::FishAudio.AgentSessionSummaryRejectionReason? RejectionReason { get; set; }
+
+        /// <summary>
+        /// Human-readable detail for rejection_reason when extra context is available, such as missing dynamic variable names or phone number status. Null when no extra context applies. Intended for display, wording is not guaranteed to stay stable.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("rejection_detail")]
+        public string? RejectionDetail { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("source")]
@@ -76,6 +97,20 @@ namespace FishAudio
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("dial_status")]
         public global::FishAudio.AgentSessionSummaryDialStatus? DialStatus { get; set; }
+
+        /// <summary>
+        /// busy, no_answer and failed: the final SIP response code the carrier or your SIP trunk gave to the outbound dial. Null on an answered call and when it gave none.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("dial_sip_status")]
+        public int? DialSipStatus { get; set; }
+
+        /// <summary>
+        /// The reason text the carrier or your SIP trunk sent with dial_sip_status, verbatim, for example `Busy here`. Null when it sent none.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("dial_sip_reason")]
+        public string? DialSipReason { get; set; }
 
         /// <summary>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
@@ -193,6 +228,9 @@ namespace FishAudio
         /// <param name="agentId"></param>
         /// <param name="agentName"></param>
         /// <param name="status"></param>
+        /// <param name="conversationStatus">
+        /// How the conversation went, derived from `status` and `end_reason`. Current values: `active` is still going; `resolved` ended normally, which does not mean the caller's problem was solved; `escalated` was transferred to a person; `missed` is a call nobody connected to, or one the caller left before the agent started; `error` is a conversation the platform ended because something failed. New values may be added, so treat an unknown value as a status you do not recognise rather than an error. Filter the list with `conversation_status`, which accepts only the values above.
+        /// </param>
         /// <param name="source"></param>
         /// <param name="createdAt"></param>
         /// <param name="name">
@@ -204,10 +242,26 @@ namespace FishAudio
         /// <param name="endReason">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="rejectionReason">
+        /// Why an inbound phone call was refused before entering a session (when end_reason is call_rejected). Null on all other sessions.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="rejectionDetail">
+        /// Human-readable detail for rejection_reason when extra context is available, such as missing dynamic variable names or phone number status. Null when no extra context applies. Intended for display, wording is not guaranteed to stay stable.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="direction">
         /// Default Value: inbound
         /// </param>
         /// <param name="dialStatus">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="dialSipStatus">
+        /// busy, no_answer and failed: the final SIP response code the carrier or your SIP trunk gave to the outbound dial. Null on an answered call and when it gave none.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="dialSipReason">
+        /// The reason text the carrier or your SIP trunk sent with dial_sip_status, verbatim, for example `Busy here`. Null when it sent none.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="answeredBy">
@@ -264,13 +318,18 @@ namespace FishAudio
             string agentId,
             string agentName,
             global::FishAudio.AgentSessionSummaryStatus status,
+            string conversationStatus,
             global::FishAudio.AgentSessionSummarySource source,
             string createdAt,
             string? name,
             string? endUserId,
             global::FishAudio.AgentSessionSummaryEndReason? endReason,
+            global::FishAudio.AgentSessionSummaryRejectionReason? rejectionReason,
+            string? rejectionDetail,
             global::FishAudio.AgentSessionSummaryDirection? direction,
             global::FishAudio.AgentSessionSummaryDialStatus? dialStatus,
+            int? dialSipStatus,
+            string? dialSipReason,
             global::FishAudio.AgentSessionSummaryAnsweredBy? answeredBy,
             string? callerNumber,
             bool? callerIdWithheld,
@@ -295,9 +354,14 @@ namespace FishAudio
             this.EndUserId = endUserId;
             this.Status = status;
             this.EndReason = endReason;
+            this.ConversationStatus = conversationStatus ?? throw new global::System.ArgumentNullException(nameof(conversationStatus));
+            this.RejectionReason = rejectionReason;
+            this.RejectionDetail = rejectionDetail;
             this.Source = source;
             this.Direction = direction;
             this.DialStatus = dialStatus;
+            this.DialSipStatus = dialSipStatus;
+            this.DialSipReason = dialSipReason;
             this.AnsweredBy = answeredBy;
             this.CallerNumber = callerNumber;
             this.CallerIdWithheld = callerIdWithheld;

@@ -19,6 +19,12 @@ internal static partial class AgentTestsGetAgentTestsCommandApiCommand
         Description = @"Only tests attached to this agent.",
     };
 
+    private static Option<string?> FolderId { get; } = new(
+        name: @"--folder-id")
+    {
+        Description = @"Only tests in this test folder. `root` or an empty value does not filter. An id that is not a folder lists nothing.",
+    };
+
     private static Option<global::FishAudio.GetAgentTestsTestType?> TestType { get; } = new(
         name: @"--test-type")
     {
@@ -73,11 +79,14 @@ internal static partial class AgentTestsGetAgentTestsCommandApiCommand
     {
         var command = new Command(commandName ?? @"get-agent-tests", @"List Tests
 List your team's tests, newest first. Filter with `agent_id` to see the
-tests attached to one agent. Paginate with `cursor` (follow `next_cursor`
-while `has_more` is true) or with `page` for offset pagination with a
-`total` count. The two are mutually exclusive.");
+tests attached to one agent, and with `folder_id` to see the tests in one
+test folder. Tests outside any folder have a null `folder_id`. Paginate
+with `cursor` (follow `next_cursor` while `has_more` is true) or with
+`page` for offset pagination with a `total` count. The two are mutually
+exclusive.");
                         command.Options.Add(Search);
                         command.Options.Add(AgentId);
+                        command.Options.Add(FolderId);
                         command.Options.Add(TestType);
                         command.Options.Add(Cursor);
                         command.Options.Add(Page);
@@ -90,6 +99,7 @@ while `has_more` is true) or with `page` for offset pagination with a
             {
                         var search = parseResult.GetValue(Search);
                         var agentId = parseResult.GetValue(AgentId);
+                        var folderId = parseResult.GetValue(FolderId);
                         var testType = parseResult.GetValue(TestType);
                         var cursor = parseResult.GetValue(Cursor);
                         var page = parseResult.GetValue(Page);
@@ -101,6 +111,7 @@ while `has_more` is true) or with `page` for offset pagination with a
                                 var response = await client.AgentTests.GetAgentTestsAsync(
                                     search: search,
                                     agentId: agentId,
+                                    folderId: folderId,
                                     testType: testType,
                                     cursor: cursor,
                                     page: page,

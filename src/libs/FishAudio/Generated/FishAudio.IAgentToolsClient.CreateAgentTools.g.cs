@@ -15,7 +15,12 @@ namespace FishAudio
         /// headers (authorization_bearer / authorization_basic, and custom headers<br/>
         /// whose name looks like a credential, such as `X-Api-Key` or<br/>
         /// `X-Webhook-Token`) are write-only and<br/>
-        /// read back as `has_secret`.
+        /// read back as `has_secret`.<br/>
+        /// Only what `body_template`, `url` and `headers` reference is sent to the<br/>
+        /// endpoint. A non-GET tool with no `body_template` sends no body, so its<br/>
+        /// parameters are lost unless the URL or headers use them; the response then<br/>
+        /// lists them under `warnings` (as do Get Tool and Update Tool). The tool is<br/>
+        /// still saved.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -56,7 +61,12 @@ namespace FishAudio
         /// headers (authorization_bearer / authorization_basic, and custom headers<br/>
         /// whose name looks like a credential, such as `X-Api-Key` or<br/>
         /// `X-Webhook-Token`) are write-only and<br/>
-        /// read back as `has_secret`.
+        /// read back as `has_secret`.<br/>
+        /// Only what `body_template`, `url` and `headers` reference is sent to the<br/>
+        /// endpoint. A non-GET tool with no `body_template` sends no body, so its<br/>
+        /// parameters are lost unless the URL or headers use them; the response then<br/>
+        /// lists them under `warnings` (as do Get Tool and Update Tool). The tool is<br/>
+        /// still saved.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -97,7 +107,12 @@ namespace FishAudio
         /// headers (authorization_bearer / authorization_basic, and custom headers<br/>
         /// whose name looks like a credential, such as `X-Api-Key` or<br/>
         /// `X-Webhook-Token`) are write-only and<br/>
-        /// read back as `has_secret`.
+        /// read back as `has_secret`.<br/>
+        /// Only what `body_template`, `url` and `headers` reference is sent to the<br/>
+        /// endpoint. A non-GET tool with no `body_template` sends no body, so its<br/>
+        /// parameters are lost unless the URL or headers use them; the response then<br/>
+        /// lists them under `warnings` (as do Get Tool and Update Tool). The tool is<br/>
+        /// still saved.
         /// </summary>
         /// <param name="name"></param>
         /// <param name="description"></param>
@@ -123,7 +138,7 @@ namespace FishAudio
         /// Default Value: application/json
         /// </param>
         /// <param name="bodyTemplate">
-        /// Request body sent for non-GET calls. `{{argument}}`, `{{system.*}}` and custom session variable placeholders are filled in at call time; a missing value becomes empty. When the body's content type is JSON (the default `application/json`, any `+json` type, or a `Content-Type` header saying so), a placeholder inside a JSON string, such as `{"note": "{{note}}"}`, is JSON-escaped, so quotes, backslashes and newlines in the value keep the body valid JSON. A placeholder outside a string, such as `{"count": {{count}}}`, is inserted as is. Other content types are filled in as is.
+        /// Request body sent for non-GET calls. `{{argument}}`, `{{system.*}}` and custom session variable placeholders are filled in at call time; a missing or null value becomes empty, except outside a JSON string, as described next. When the body's content type is JSON (the default `application/json`, any `+json` type, or a `Content-Type` header saying so), a placeholder inside a JSON string, such as `{"note": "{{note}}"}`, is JSON-escaped, so quotes, backslashes and newlines in the value keep the body valid JSON. A placeholder outside a string, such as `{"count": {{count}}}`, is inserted as is, so it can carry a number, boolean or object; when its value is missing or null it becomes `null`, as in `{"count": null}`, so an optional parameter the agent leaves out keeps the body valid JSON; a template that is only one placeholder sends no body then. Other content types are filled in as is. The body is only this template: parameters are not added on their own. With an empty template a non-GET call sends no body, and a parameter that `url` and `headers` do not reference either never reaches the endpoint.
         /// </param>
         /// <param name="headers"></param>
         /// <param name="timeoutSeconds">

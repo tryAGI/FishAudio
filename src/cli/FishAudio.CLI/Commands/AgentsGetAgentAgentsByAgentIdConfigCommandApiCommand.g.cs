@@ -39,9 +39,10 @@ internal static partial class AgentsGetAgentAgentsByAgentIdConfigCommandApiComma
     {
         var command = new Command(commandName ?? @"get-agent-agents-by-agent-id-config", @"Get Draft Config
 Read the agent's current draft configuration — the state the next publish
-will freeze. Sessions run the latest published version, not the draft; use
-the versions endpoints to see what is live. Webhook signing secrets are
-write-only and reported as `has_secret`.");
+will freeze. Sessions run the live version (`is_live: true` in the versions
+endpoints), not the draft, and after a rollback the live version is not
+necessarily the newest one. Webhook signing secrets are write-only and
+reported as `has_secret`.");
                         command.Arguments.Add(AgentId);
 
 

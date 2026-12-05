@@ -46,18 +46,36 @@ namespace FishAudio
         /// <summary>
         /// Run Tests<br/>
         /// Start a batch that runs the agent's attached tests against its current<br/>
-        /// draft, one run per test and repeat. A simulation test repeats<br/>
+        /// draft, one run per test and repeat. Say which tests with one of `all`,<br/>
+        /// `test_ids` and `folder_id`. `all` set to `true` runs every attached test,<br/>
+        /// `test_ids` runs the listed tests, and `folder_id` runs the attached tests<br/>
+        /// of one test folder. A request that names none of the three still runs<br/>
+        /// every attached test. That form is deprecated, send `all` set to `true`<br/>
+        /// instead. Which tests run is settled when the batch starts. A simulation<br/>
+        /// test repeats<br/>
         /// `simulation.repeat_count` times, and a `repeat_count` in the body repeats<br/>
         /// every selected test that many times instead. A batch starts at most 1000<br/>
         /// runs. Runs are queued and finish in the background, simulations take<br/>
-        /// minutes. Poll `GET /v1/agent/agents/{agent_id}/test-batches/{batch_id}`<br/>
-        /// until `completed` is true, then gate on `pass_rate`, which leaves out<br/>
-        /// `error` runs.<br/>
-        /// Each simulation run that ends `passed` or `failed` is billed: a platform<br/>
-        /// fee per agent reply plus the LLM tokens of the agent, the simulated user<br/>
-        /// and the judge. `error` runs are not billed. A batch with a simulation<br/>
-        /// test returns 402 when the account has no trial balance or API credit<br/>
-        /// left, and 403 when the team's agreement does not allow agent usage.
+        /// minutes. Poll<br/>
+        /// `GET /v1/agent/agents/{agent_id}/test-batches/{batch_id}?include_runs=false`<br/>
+        /// until `completed` is true, then gate on the batch's counts. To require<br/>
+        /// every run to pass, compare `passed` with `run_count`, or require `failed`,<br/>
+        /// `errors` and `cancelled` all to be 0. A gate on `pass_rate`, which leaves<br/>
+        /// out runs without a verdict, should also require `cancelled` to be 0. Stop<br/>
+        /// a batch with<br/>
+        /// `POST /v1/agent/agents/{agent_id}/test-batches/{batch_id}/cancel`.<br/>
+        /// A `name` in the body names the batch in the run history, and<br/>
+        /// `PATCH /v1/agent/agents/{agent_id}/test-batches/{batch_id}` changes it<br/>
+        /// later.<br/>
+        /// Each run that ends `passed` or `failed` is billed a platform fee per<br/>
+        /// agent reply plus the LLM tokens it used. A `next_reply` or `tool` run is<br/>
+        /// one reply, with the tokens of the agent and, on `next_reply`, of the<br/>
+        /// judge. A simulation run bills every agent reply, with the tokens of the<br/>
+        /// agent, the simulated user and the judge. `error` and `cancelled` runs are<br/>
+        /// not billed. A batch returns 402 when the team has no available Agent<br/>
+        /// credit and does not have an active, unsuspended contract or an Agent<br/>
+        /// overdraft exemption. A `folder_id` that is not a folder, or that holds no<br/>
+        /// test attached to the agent, is a 400.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="request"></param>
@@ -69,7 +87,7 @@ namespace FishAudio
         ///   --url https://api.fish.audio/v1/agent/agents/&lt;agent-id&gt;/tests/run \<br/>
         ///   --header 'Authorization: Bearer &lt;token&gt;' \<br/>
         ///   --header 'Content-Type: application/json' \<br/>
-        ///   --data '{}'
+        ///   --data '{"all": true}'
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::FishAudio.CreateAgentAgentsTestsRunResponse> CreateAgentAgentsByAgentIdTestsRunAsync(
             string agentId,
@@ -91,18 +109,36 @@ namespace FishAudio
         /// <summary>
         /// Run Tests<br/>
         /// Start a batch that runs the agent's attached tests against its current<br/>
-        /// draft, one run per test and repeat. A simulation test repeats<br/>
+        /// draft, one run per test and repeat. Say which tests with one of `all`,<br/>
+        /// `test_ids` and `folder_id`. `all` set to `true` runs every attached test,<br/>
+        /// `test_ids` runs the listed tests, and `folder_id` runs the attached tests<br/>
+        /// of one test folder. A request that names none of the three still runs<br/>
+        /// every attached test. That form is deprecated, send `all` set to `true`<br/>
+        /// instead. Which tests run is settled when the batch starts. A simulation<br/>
+        /// test repeats<br/>
         /// `simulation.repeat_count` times, and a `repeat_count` in the body repeats<br/>
         /// every selected test that many times instead. A batch starts at most 1000<br/>
         /// runs. Runs are queued and finish in the background, simulations take<br/>
-        /// minutes. Poll `GET /v1/agent/agents/{agent_id}/test-batches/{batch_id}`<br/>
-        /// until `completed` is true, then gate on `pass_rate`, which leaves out<br/>
-        /// `error` runs.<br/>
-        /// Each simulation run that ends `passed` or `failed` is billed: a platform<br/>
-        /// fee per agent reply plus the LLM tokens of the agent, the simulated user<br/>
-        /// and the judge. `error` runs are not billed. A batch with a simulation<br/>
-        /// test returns 402 when the account has no trial balance or API credit<br/>
-        /// left, and 403 when the team's agreement does not allow agent usage.
+        /// minutes. Poll<br/>
+        /// `GET /v1/agent/agents/{agent_id}/test-batches/{batch_id}?include_runs=false`<br/>
+        /// until `completed` is true, then gate on the batch's counts. To require<br/>
+        /// every run to pass, compare `passed` with `run_count`, or require `failed`,<br/>
+        /// `errors` and `cancelled` all to be 0. A gate on `pass_rate`, which leaves<br/>
+        /// out runs without a verdict, should also require `cancelled` to be 0. Stop<br/>
+        /// a batch with<br/>
+        /// `POST /v1/agent/agents/{agent_id}/test-batches/{batch_id}/cancel`.<br/>
+        /// A `name` in the body names the batch in the run history, and<br/>
+        /// `PATCH /v1/agent/agents/{agent_id}/test-batches/{batch_id}` changes it<br/>
+        /// later.<br/>
+        /// Each run that ends `passed` or `failed` is billed a platform fee per<br/>
+        /// agent reply plus the LLM tokens it used. A `next_reply` or `tool` run is<br/>
+        /// one reply, with the tokens of the agent and, on `next_reply`, of the<br/>
+        /// judge. A simulation run bills every agent reply, with the tokens of the<br/>
+        /// agent, the simulated user and the judge. `error` and `cancelled` runs are<br/>
+        /// not billed. A batch returns 402 when the team has no available Agent<br/>
+        /// credit and does not have an active, unsuspended contract or an Agent<br/>
+        /// overdraft exemption. A `folder_id` that is not a folder, or that holds no<br/>
+        /// test attached to the agent, is a 400.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="request"></param>
@@ -114,7 +150,7 @@ namespace FishAudio
         ///   --url https://api.fish.audio/v1/agent/agents/&lt;agent-id&gt;/tests/run \<br/>
         ///   --header 'Authorization: Bearer &lt;token&gt;' \<br/>
         ///   --header 'Content-Type: application/json' \<br/>
-        ///   --data '{}'
+        ///   --data '{"all": true}'
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.CreateAgentAgentsTestsRunResponse>> CreateAgentAgentsByAgentIdTestsRunAsResponseAsync(
             string agentId,
@@ -395,13 +431,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_400 = global::FishAudio.CreateAgentAgentsTestsRunResponse2.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse2.FromJson(__content_400, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_400 = global::FishAudio.CreateAgentAgentsTestsRunResponse2.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse2.FromJson(__content_400, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -412,7 +448,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.CreateAgentAgentsTestsRunResponse2>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_400 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_400,
                                     responseBody: __content_400,
                                     responseObject: __value_400,
@@ -432,13 +468,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.CreateAgentAgentsTestsRunResponse3.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::FishAudio.CreateAgentAgentsTestsRunResponse3.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -449,7 +485,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.CreateAgentAgentsTestsRunResponse3>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
@@ -469,13 +505,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_402 = global::FishAudio.CreateAgentAgentsTestsRunResponse4.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse4.FromJson(__content_402, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_402 = global::FishAudio.CreateAgentAgentsTestsRunResponse4.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse4.FromJson(__content_402, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -486,7 +522,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.CreateAgentAgentsTestsRunResponse4>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_402 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_402 is { Length: > 0 } ? __content_402 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_402,
                                     responseBody: __content_402,
                                     responseObject: __value_402,
@@ -506,13 +542,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_403 = global::FishAudio.CreateAgentAgentsTestsRunResponse5.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse5.FromJson(__content_403, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_403 = global::FishAudio.CreateAgentAgentsTestsRunResponse5.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse5.FromJson(__content_403, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -523,7 +559,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.CreateAgentAgentsTestsRunResponse5>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseObject: __value_403,
@@ -543,13 +579,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = global::FishAudio.CreateAgentAgentsTestsRunResponse6.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse6.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = global::FishAudio.CreateAgentAgentsTestsRunResponse6.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse6.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -560,7 +596,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.CreateAgentAgentsTestsRunResponse6>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_404 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
@@ -580,13 +616,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::FishAudio.CreateAgentAgentsTestsRunResponse7.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse7.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::FishAudio.CreateAgentAgentsTestsRunResponse7.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse7.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -597,7 +633,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.CreateAgentAgentsTestsRunResponse7>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -617,13 +653,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.CreateAgentAgentsTestsRunResponse8.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse8.FromJson(__content_503, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_503 = global::FishAudio.CreateAgentAgentsTestsRunResponse8.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.CreateAgentAgentsTestsRunResponse8.FromJson(__content_503, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -634,7 +670,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.CreateAgentAgentsTestsRunResponse8>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_503,
                                     responseBody: __content_503,
                                     responseObject: __value_503,
@@ -677,7 +713,7 @@ namespace FishAudio
                                 {
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -722,7 +758,7 @@ namespace FishAudio
 
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -742,40 +778,73 @@ namespace FishAudio
         /// <summary>
         /// Run Tests<br/>
         /// Start a batch that runs the agent's attached tests against its current<br/>
-        /// draft, one run per test and repeat. A simulation test repeats<br/>
+        /// draft, one run per test and repeat. Say which tests with one of `all`,<br/>
+        /// `test_ids` and `folder_id`. `all` set to `true` runs every attached test,<br/>
+        /// `test_ids` runs the listed tests, and `folder_id` runs the attached tests<br/>
+        /// of one test folder. A request that names none of the three still runs<br/>
+        /// every attached test. That form is deprecated, send `all` set to `true`<br/>
+        /// instead. Which tests run is settled when the batch starts. A simulation<br/>
+        /// test repeats<br/>
         /// `simulation.repeat_count` times, and a `repeat_count` in the body repeats<br/>
         /// every selected test that many times instead. A batch starts at most 1000<br/>
         /// runs. Runs are queued and finish in the background, simulations take<br/>
-        /// minutes. Poll `GET /v1/agent/agents/{agent_id}/test-batches/{batch_id}`<br/>
-        /// until `completed` is true, then gate on `pass_rate`, which leaves out<br/>
-        /// `error` runs.<br/>
-        /// Each simulation run that ends `passed` or `failed` is billed: a platform<br/>
-        /// fee per agent reply plus the LLM tokens of the agent, the simulated user<br/>
-        /// and the judge. `error` runs are not billed. A batch with a simulation<br/>
-        /// test returns 402 when the account has no trial balance or API credit<br/>
-        /// left, and 403 when the team's agreement does not allow agent usage.
+        /// minutes. Poll<br/>
+        /// `GET /v1/agent/agents/{agent_id}/test-batches/{batch_id}?include_runs=false`<br/>
+        /// until `completed` is true, then gate on the batch's counts. To require<br/>
+        /// every run to pass, compare `passed` with `run_count`, or require `failed`,<br/>
+        /// `errors` and `cancelled` all to be 0. A gate on `pass_rate`, which leaves<br/>
+        /// out runs without a verdict, should also require `cancelled` to be 0. Stop<br/>
+        /// a batch with<br/>
+        /// `POST /v1/agent/agents/{agent_id}/test-batches/{batch_id}/cancel`.<br/>
+        /// A `name` in the body names the batch in the run history, and<br/>
+        /// `PATCH /v1/agent/agents/{agent_id}/test-batches/{batch_id}` changes it<br/>
+        /// later.<br/>
+        /// Each run that ends `passed` or `failed` is billed a platform fee per<br/>
+        /// agent reply plus the LLM tokens it used. A `next_reply` or `tool` run is<br/>
+        /// one reply, with the tokens of the agent and, on `next_reply`, of the<br/>
+        /// judge. A simulation run bills every agent reply, with the tokens of the<br/>
+        /// agent, the simulated user and the judge. `error` and `cancelled` runs are<br/>
+        /// not billed. A batch returns 402 when the team has no available Agent<br/>
+        /// credit and does not have an active, unsuspended contract or an Agent<br/>
+        /// overdraft exemption. A `folder_id` that is not a folder, or that holds no<br/>
+        /// test attached to the agent, is a 400.
         /// </summary>
         /// <param name="agentId"></param>
+        /// <param name="all">
+        /// Set to `true` to run every test attached to the agent. `false` is not accepted. Cannot be combined with `test_ids` or `folder_id`.
+        /// </param>
         /// <param name="testIds">
-        /// Attached tests to run. Omit to run every test attached to the agent.
+        /// Run only these tests, which must be attached to the agent. Cannot be combined with `all` or `folder_id`.
+        /// </param>
+        /// <param name="folderId">
+        /// Run only the tests of this test folder that are attached to the agent. Cannot be combined with `all` or `test_ids`.
         /// </param>
         /// <param name="repeatCount">
         /// Run every selected test this many times in this batch, in place of each test's own repeat count.
+        /// </param>
+        /// <param name="name">
+        /// A name for the batch, shown in the run history. 1 to 120 characters after leading and trailing whitespace is removed. Left out or null, the batch has no name. It does not select tests and goes with any of `all`, `test_ids` and `folder_id`.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::FishAudio.CreateAgentAgentsTestsRunResponse> CreateAgentAgentsByAgentIdTestsRunAsync(
             string agentId,
+            bool? all = default,
             global::System.Collections.Generic.IList<string>? testIds = default,
+            string? folderId = default,
             int? repeatCount = default,
+            string? name = default,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __request = new global::FishAudio.CreateAgentAgentsTestsRunRequest
             {
+                All = all,
                 TestIds = testIds,
+                FolderId = folderId,
                 RepeatCount = repeatCount,
+                Name = name,
             };
 
             return await CreateAgentAgentsByAgentIdTestsRunAsync(

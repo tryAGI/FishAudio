@@ -166,6 +166,12 @@ namespace FishAudio
         public global::FishAudio.AgentWebhookToolSigningStatus? Signing { get; set; }
 
         /// <summary>
+        /// Problems with a saved tool that do not stop it from being saved. Empty when there are none.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
+        public global::System.Collections.Generic.IList<global::FishAudio.PublicAgentToolWarning>? Warnings { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -215,6 +221,9 @@ namespace FishAudio
         /// <param name="signing">
         /// Request signing state. Secrets are write-only: rotate returns the new one once.
         /// </param>
+        /// <param name="warnings">
+        /// Problems with a saved tool that do not stop it from being saved. Empty when there are none.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -241,7 +250,8 @@ namespace FishAudio
             bool? expectsResponse,
             global::FishAudio.CreateAgentToolsResponseExecutionMode? executionMode,
             global::FishAudio.AgentToolPreToolSpeech? preToolSpeech,
-            global::FishAudio.AgentWebhookToolSigningStatus? signing)
+            global::FishAudio.AgentWebhookToolSigningStatus? signing,
+            global::System.Collections.Generic.IList<global::FishAudio.PublicAgentToolWarning>? warnings)
         {
             this.ToolId = toolId ?? throw new global::System.ArgumentNullException(nameof(toolId));
             this.WorkspaceId = workspaceId ?? throw new global::System.ArgumentNullException(nameof(workspaceId));
@@ -266,6 +276,7 @@ namespace FishAudio
             this.ExecutionMode = executionMode;
             this.PreToolSpeech = preToolSpeech;
             this.Signing = signing;
+            this.Warnings = warnings;
         }
 
         /// <summary>

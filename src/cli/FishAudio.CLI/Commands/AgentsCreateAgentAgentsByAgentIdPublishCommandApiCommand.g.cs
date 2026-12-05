@@ -81,7 +81,8 @@ internal static partial class AgentsCreateAgentAgentsByAgentIdPublishCommandApiC
 Freeze the current draft into an immutable version and make it the live
 configuration for new sessions. Each new version gets the next
 version_number. If the draft already matches the live version, no version
-is created and the live version comes back with `created: false`.
+is created and the live version comes back with `created: false`. A publish
+that creates a version is recorded, see List Deployments.
 
 The response describes what was published:
 - `version_number` and `config_hash` identify the version.

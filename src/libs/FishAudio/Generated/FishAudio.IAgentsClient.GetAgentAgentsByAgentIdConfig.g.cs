@@ -7,9 +7,10 @@ namespace FishAudio
         /// <summary>
         /// Get Draft Config<br/>
         /// Read the agent's current draft configuration — the state the next publish<br/>
-        /// will freeze. Sessions run the latest published version, not the draft; use<br/>
-        /// the versions endpoints to see what is live. Webhook signing secrets are<br/>
-        /// write-only and reported as `has_secret`.
+        /// will freeze. Sessions run the live version (`is_live: true` in the versions<br/>
+        /// endpoints), not the draft, and after a rollback the live version is not<br/>
+        /// necessarily the newest one. Webhook signing secrets are write-only and<br/>
+        /// reported as `has_secret`.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -22,9 +23,10 @@ namespace FishAudio
         /// <summary>
         /// Get Draft Config<br/>
         /// Read the agent's current draft configuration — the state the next publish<br/>
-        /// will freeze. Sessions run the latest published version, not the draft; use<br/>
-        /// the versions endpoints to see what is live. Webhook signing secrets are<br/>
-        /// write-only and reported as `has_secret`.
+        /// will freeze. Sessions run the live version (`is_live: true` in the versions<br/>
+        /// endpoints), not the draft, and after a rollback the live version is not<br/>
+        /// necessarily the newest one. Webhook signing secrets are write-only and<br/>
+        /// reported as `has_secret`.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

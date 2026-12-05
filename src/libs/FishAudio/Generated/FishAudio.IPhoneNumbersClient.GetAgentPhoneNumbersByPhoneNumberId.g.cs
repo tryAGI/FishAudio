@@ -13,7 +13,7 @@ namespace FishAudio
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::FishAudio.GetAgentPhoneNumbersResponse6> GetAgentPhoneNumbersByPhoneNumberIdAsync(
+        global::System.Threading.Tasks.Task<global::FishAudio.GetAgentPhoneNumbersResponse7> GetAgentPhoneNumbersByPhoneNumberIdAsync(
             string phoneNumberId,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -26,7 +26,7 @@ namespace FishAudio
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentPhoneNumbersResponse6>> GetAgentPhoneNumbersByPhoneNumberIdAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentPhoneNumbersResponse7>> GetAgentPhoneNumbersByPhoneNumberIdAsResponseAsync(
             string phoneNumberId,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

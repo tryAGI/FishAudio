@@ -38,8 +38,8 @@ internal static partial class KnowledgeSourcesGetAgentKnowledgeSourcesBySourceId
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"get-agent-knowledge-sources-by-source-id-agents", @"List Agents Using Knowledge Source
-Every agent that references this source in its draft or currently
-published configuration — the pre-flight check before a delete.");
+Every agent that references this source in its draft or live
+version's configuration — the pre-flight check before a delete.");
                         command.Arguments.Add(SourceId);
 
 

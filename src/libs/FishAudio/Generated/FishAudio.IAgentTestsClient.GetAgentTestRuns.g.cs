@@ -7,8 +7,9 @@ namespace FishAudio
         /// <summary>
         /// List Test Runs<br/>
         /// Your team's test runs, newest first, filtered by agent, test, batch,<br/>
-        /// status or test type. Items leave out the conversation and the judge's<br/>
-        /// output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those.<br/>
+        /// status or test type. `status` takes one value, so `status=error` lists<br/>
+        /// the runs that ended in an error and leaves out the `cancelled` ones. Items<br/>
+        /// leave out the conversation and the judge's output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those.<br/>
         /// Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or<br/>
         /// with `page` for offset pagination with a `total` count. The two are<br/>
         /// mutually exclusive.
@@ -58,8 +59,9 @@ namespace FishAudio
         /// <summary>
         /// List Test Runs<br/>
         /// Your team's test runs, newest first, filtered by agent, test, batch,<br/>
-        /// status or test type. Items leave out the conversation and the judge's<br/>
-        /// output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those.<br/>
+        /// status or test type. `status` takes one value, so `status=error` lists<br/>
+        /// the runs that ended in an error and leaves out the `cancelled` ones. Items<br/>
+        /// leave out the conversation and the judge's output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those.<br/>
         /// Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or<br/>
         /// with `page` for offset pagination with a `total` count. The two are<br/>
         /// mutually exclusive.

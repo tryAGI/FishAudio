@@ -30,6 +30,8 @@ namespace FishAudio
             ref string? agentId,
             ref string? status,
             ref string? endReason,
+            ref string? rejectionReason,
+            ref string? conversationStatus,
             ref string? direction,
             ref string? callerNumber,
             ref string? sipCallId,
@@ -47,6 +49,8 @@ namespace FishAudio
             string? agentId,
             string? status,
             string? endReason,
+            string? rejectionReason,
+            string? conversationStatus,
             string? direction,
             string? callerNumber,
             string? sipCallId,
@@ -69,11 +73,12 @@ namespace FishAudio
 
         /// <summary>
         /// List Agent Sessions<br/>
-        /// List your team's sessions, newest first. Filter by agent, status, end<br/>
-        /// reason, caller number, SIP Call-ID, end user ID, call_sid, or creation<br/>
-        /// time. Paginate with `cursor` (recommended; follow `next_cursor` while<br/>
-        /// `has_more` is true) or with `page` for offset pagination with a `total`<br/>
-        /// count. The two are mutually exclusive.
+        /// List your team's sessions, newest first. Filter by agent, status,<br/>
+        /// conversation status, end reason, rejection reason, caller number, SIP<br/>
+        /// Call-ID, end user ID, call_sid, or creation time. Paginate with `cursor`<br/>
+        /// (recommended; follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="agentId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
@@ -82,6 +87,12 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="endReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="rejectionReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="conversationStatus">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="direction">
@@ -124,6 +135,8 @@ namespace FishAudio
             string? agentId = default,
             string? status = default,
             string? endReason = default,
+            string? rejectionReason = default,
+            string? conversationStatus = default,
             string? direction = default,
             string? callerNumber = default,
             string? sipCallId = default,
@@ -142,6 +155,8 @@ namespace FishAudio
                 agentId: agentId,
                 status: status,
                 endReason: endReason,
+                rejectionReason: rejectionReason,
+                conversationStatus: conversationStatus,
                 direction: direction,
                 callerNumber: callerNumber,
                 sipCallId: sipCallId,
@@ -161,11 +176,12 @@ namespace FishAudio
         }
         /// <summary>
         /// List Agent Sessions<br/>
-        /// List your team's sessions, newest first. Filter by agent, status, end<br/>
-        /// reason, caller number, SIP Call-ID, end user ID, call_sid, or creation<br/>
-        /// time. Paginate with `cursor` (recommended; follow `next_cursor` while<br/>
-        /// `has_more` is true) or with `page` for offset pagination with a `total`<br/>
-        /// count. The two are mutually exclusive.
+        /// List your team's sessions, newest first. Filter by agent, status,<br/>
+        /// conversation status, end reason, rejection reason, caller number, SIP<br/>
+        /// Call-ID, end user ID, call_sid, or creation time. Paginate with `cursor`<br/>
+        /// (recommended; follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="agentId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
@@ -174,6 +190,12 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="endReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="rejectionReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="conversationStatus">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="direction">
@@ -216,6 +238,8 @@ namespace FishAudio
             string? agentId = default,
             string? status = default,
             string? endReason = default,
+            string? rejectionReason = default,
+            string? conversationStatus = default,
             string? direction = default,
             string? callerNumber = default,
             string? sipCallId = default,
@@ -237,6 +261,8 @@ namespace FishAudio
                 agentId: ref agentId,
                 status: ref status,
                 endReason: ref endReason,
+                rejectionReason: ref rejectionReason,
+                conversationStatus: ref conversationStatus,
                 direction: ref direction,
                 callerNumber: ref callerNumber,
                 sipCallId: ref sipCallId,
@@ -279,6 +305,8 @@ namespace FishAudio
                                 .AddOptionalParameter("agent_id", agentId)
                                 .AddOptionalParameter("status", status)
                                 .AddOptionalParameter("end_reason", endReason)
+                                .AddOptionalParameter("rejection_reason", rejectionReason)
+                                .AddOptionalParameter("conversation_status", conversationStatus)
                                 .AddOptionalParameter("direction", direction)
                                 .AddOptionalParameter("caller_number", callerNumber)
                                 .AddOptionalParameter("sip_call_id", sipCallId)
@@ -334,6 +362,8 @@ namespace FishAudio
                     agentId: agentId,
                     status: status,
                     endReason: endReason,
+                    rejectionReason: rejectionReason,
+                    conversationStatus: conversationStatus,
                     direction: direction,
                     callerNumber: callerNumber,
                     sipCallId: sipCallId,
@@ -534,13 +564,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_400 = global::FishAudio.GetAgentSessionsResponse2.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse2.FromJson(__content_400, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_400 = global::FishAudio.GetAgentSessionsResponse2.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse2.FromJson(__content_400, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -551,7 +581,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetAgentSessionsResponse2>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_400 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_400,
                                     responseBody: __content_400,
                                     responseObject: __value_400,
@@ -571,13 +601,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.GetAgentSessionsResponse3.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::FishAudio.GetAgentSessionsResponse3.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -588,10 +618,47 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetAgentSessionsResponse3>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Request forbidden -- authorization will not help
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::FishAudio.GetAgentSessionsResponse4? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentSessionsResponse4>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -602,19 +669,19 @@ namespace FishAudio
                             {
                                 string? __content_503 = null;
                                 global::System.Exception? __exception_503 = null;
-                                global::FishAudio.GetAgentSessionsResponse4? __value_503 = null;
+                                global::FishAudio.GetAgentSessionsResponse5? __value_503 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.GetAgentSessionsResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_503 = global::FishAudio.GetAgentSessionsResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetAgentSessionsResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -623,9 +690,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentSessionsResponse4>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentSessionsResponse5>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_503,
                                     responseBody: __content_503,
                                     responseObject: __value_503,
@@ -668,7 +735,7 @@ namespace FishAudio
                                 {
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -713,7 +780,7 @@ namespace FishAudio
 
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

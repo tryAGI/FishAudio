@@ -13,7 +13,7 @@ internal static partial class AgentTestsGetAgentTestRunsByRunIdCommandApiCommand
         Description = @"",
     };
 
-                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetAgentTestRunsResponse6 value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetAgentTestRunsResponse7 value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -29,7 +29,7 @@ internal static partial class AgentTestsGetAgentTestRunsByRunIdCommandApiCommand
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetAgentTestRunsResponse6 value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetAgentTestRunsResponse7 value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 
@@ -38,8 +38,11 @@ internal static partial class AgentTestsGetAgentTestRunsByRunIdCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"get-agent-test-runs-by-run-id", @"Get Test Run
-Fetch one test run. Runs start `queued` and end `passed`, `failed` or
-`error`. A simulation run takes minutes, so poll until it finishes.");
+Fetch one test run. Runs start `queued` and end `passed`, `failed`,
+`error` or `cancelled`. A simulation run takes minutes, so poll until it
+finishes. A `cancelled` run never started because its batch was cancelled
+first. It has no `started_at`, its `finished_at` is the time of the
+cancel, and it is not billed.");
                         command.Arguments.Add(RunId);
 
 

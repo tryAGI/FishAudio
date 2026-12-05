@@ -7,14 +7,19 @@ namespace FishAudio
         /// <summary>
         /// List Tests<br/>
         /// List your team's tests, newest first. Filter with `agent_id` to see the<br/>
-        /// tests attached to one agent. Paginate with `cursor` (follow `next_cursor`<br/>
-        /// while `has_more` is true) or with `page` for offset pagination with a<br/>
-        /// `total` count. The two are mutually exclusive.
+        /// tests attached to one agent, and with `folder_id` to see the tests in one<br/>
+        /// test folder. Tests outside any folder have a null `folder_id`. Paginate<br/>
+        /// with `cursor` (follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="search">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="agentId">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="folderId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="testType">
@@ -38,6 +43,7 @@ namespace FishAudio
         global::System.Threading.Tasks.Task<global::FishAudio.GetAgentTestsResponse> GetAgentTestsAsync(
             string? search = default,
             string? agentId = default,
+            string? folderId = default,
             global::FishAudio.GetAgentTestsTestType? testType = default,
             string? cursor = default,
             int? page = default,
@@ -48,14 +54,19 @@ namespace FishAudio
         /// <summary>
         /// List Tests<br/>
         /// List your team's tests, newest first. Filter with `agent_id` to see the<br/>
-        /// tests attached to one agent. Paginate with `cursor` (follow `next_cursor`<br/>
-        /// while `has_more` is true) or with `page` for offset pagination with a<br/>
-        /// `total` count. The two are mutually exclusive.
+        /// tests attached to one agent, and with `folder_id` to see the tests in one<br/>
+        /// test folder. Tests outside any folder have a null `folder_id`. Paginate<br/>
+        /// with `cursor` (follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="search">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="agentId">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="folderId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="testType">
@@ -79,6 +90,7 @@ namespace FishAudio
         global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentTestsResponse>> GetAgentTestsAsResponseAsync(
             string? search = default,
             string? agentId = default,
+            string? folderId = default,
             global::FishAudio.GetAgentTestsTestType? testType = default,
             string? cursor = default,
             int? page = default,

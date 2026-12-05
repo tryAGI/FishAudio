@@ -22,7 +22,19 @@ internal static partial class AgentSessionsGetAgentSessionsCommandApiCommand
     private static Option<string?> EndReason { get; } = new(
         name: @"--end-reason")
     {
-        Description = @"Comma-separated end reason filter (user_hangup/agent_hangup/escalated/conversation_timeout/heartbeat_timeout/agent_join_timeout/internal_error/llm_endpoint_failure/room_join_timeout/cancelled/dial_failed).",
+        Description = @"Comma-separated end reason filter (user_hangup/agent_hangup/escalated/conversation_timeout/heartbeat_timeout/agent_join_timeout/internal_error/llm_endpoint_failure/room_join_timeout/cancelled/dial_failed/call_rejected).",
+    };
+
+    private static Option<string?> RejectionReason { get; } = new(
+        name: @"--rejection-reason")
+    {
+        Description = @"Comma-separated rejection reason filter for call_rejected sessions (missing_dynamic_variables/agent_not_published/number_unassigned/number_not_active/out_of_credit/concurrency_limit_exceeded).",
+    };
+
+    private static Option<string?> ConversationStatus { get; } = new(
+        name: @"--conversation-status")
+    {
+        Description = @"Comma-separated filter on how the conversation went (active/resolved/escalated/missed/error); a session matches when it is any of the listed ones. Combines with the other filters: a session must match all of them. Each row reports its own `conversation_status`.",
     };
 
     private static Option<string?> Direction { get; } = new(
@@ -114,14 +126,17 @@ internal static partial class AgentSessionsGetAgentSessionsCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"get-agent-sessions", @"List Agent Sessions
-List your team's sessions, newest first. Filter by agent, status, end
-reason, caller number, SIP Call-ID, end user ID, call_sid, or creation
-time. Paginate with `cursor` (recommended; follow `next_cursor` while
-`has_more` is true) or with `page` for offset pagination with a `total`
-count. The two are mutually exclusive.");
+List your team's sessions, newest first. Filter by agent, status,
+conversation status, end reason, rejection reason, caller number, SIP
+Call-ID, end user ID, call_sid, or creation time. Paginate with `cursor`
+(recommended; follow `next_cursor` while `has_more` is true) or with
+`page` for offset pagination with a `total` count. The two are mutually
+exclusive.");
                         command.Options.Add(AgentId);
                         command.Options.Add(Status);
                         command.Options.Add(EndReason);
+                        command.Options.Add(RejectionReason);
+                        command.Options.Add(ConversationStatus);
                         command.Options.Add(Direction);
                         command.Options.Add(CallerNumber);
                         command.Options.Add(SipCallId);
@@ -141,6 +156,8 @@ count. The two are mutually exclusive.");
                         var agentId = parseResult.GetValue(AgentId);
                         var status = parseResult.GetValue(Status);
                         var endReason = parseResult.GetValue(EndReason);
+                        var rejectionReason = parseResult.GetValue(RejectionReason);
+                        var conversationStatus = parseResult.GetValue(ConversationStatus);
                         var direction = parseResult.GetValue(Direction);
                         var callerNumber = parseResult.GetValue(CallerNumber);
                         var sipCallId = parseResult.GetValue(SipCallId);
@@ -159,6 +176,8 @@ count. The two are mutually exclusive.");
                                     agentId: agentId,
                                     status: status,
                                     endReason: endReason,
+                                    rejectionReason: rejectionReason,
+                                    conversationStatus: conversationStatus,
                                     direction: direction,
                                     callerNumber: callerNumber,
                                     sipCallId: sipCallId,

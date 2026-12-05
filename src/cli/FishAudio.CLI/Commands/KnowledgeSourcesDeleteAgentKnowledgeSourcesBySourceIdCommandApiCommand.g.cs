@@ -19,10 +19,10 @@ internal static partial class KnowledgeSourcesDeleteAgentKnowledgeSourcesBySourc
     {
         var command = new Command(commandName ?? @"delete-agent-knowledge-sources-by-source-id", @"Delete Knowledge Source
 Delete a knowledge source. Returns 409 while any agent still references it
-— in its draft or in its currently published version (sessions resolve
-sources at call time, so deleting a published reference would change a
-running agent). Check `GET /v1/agent/knowledge-sources/{source_id}/agents`,
-detach via the agent config, and republish if needed before deleting.");
+— in its draft or in its live version (sessions resolve sources at call
+time, so deleting a live reference would change a running agent). Check
+`GET /v1/agent/knowledge-sources/{source_id}/agents`, detach via the agent
+config, and republish if needed before deleting.");
                         command.Arguments.Add(SourceId);
 
 

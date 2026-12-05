@@ -52,6 +52,12 @@ namespace FishAudio
         public global::System.Collections.Generic.IList<global::FishAudio.AgentSessionLlmEndpointError>? LlmEndpointErrors { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("llm_fallbacks")]
+        public global::System.Collections.Generic.IList<global::FishAudio.AgentSessionLlmFallback>? LlmFallbacks { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -69,6 +75,7 @@ namespace FishAudio
         /// Default Value: false
         /// </param>
         /// <param name="llmEndpointErrors"></param>
+        /// <param name="llmFallbacks"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -79,7 +86,8 @@ namespace FishAudio
             global::System.Collections.Generic.IList<global::FishAudio.AgentTestConditionResult>? conditions,
             string? summary,
             bool? passed,
-            global::System.Collections.Generic.IList<global::FishAudio.AgentSessionLlmEndpointError>? llmEndpointErrors)
+            global::System.Collections.Generic.IList<global::FishAudio.AgentSessionLlmEndpointError>? llmEndpointErrors,
+            global::System.Collections.Generic.IList<global::FishAudio.AgentSessionLlmFallback>? llmFallbacks)
         {
             this.Transcript = transcript;
             this.ToolCalls = toolCalls;
@@ -88,6 +96,7 @@ namespace FishAudio
             this.Summary = summary;
             this.Passed = passed;
             this.LlmEndpointErrors = llmEndpointErrors;
+            this.LlmFallbacks = llmFallbacks;
         }
 
         /// <summary>
