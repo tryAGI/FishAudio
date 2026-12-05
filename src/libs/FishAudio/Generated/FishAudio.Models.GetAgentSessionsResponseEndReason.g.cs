@@ -19,6 +19,10 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        CallRejected,
+        /// <summary>
+        ///
+        /// </summary>
         Cancelled,
         /// <summary>
         ///
@@ -68,6 +72,7 @@ namespace FishAudio
             {
                 GetAgentSessionsResponseEndReason.AgentHangup => "agent_hangup",
                 GetAgentSessionsResponseEndReason.AgentJoinTimeout => "agent_join_timeout",
+                GetAgentSessionsResponseEndReason.CallRejected => "call_rejected",
                 GetAgentSessionsResponseEndReason.Cancelled => "cancelled",
                 GetAgentSessionsResponseEndReason.ConversationTimeout => "conversation_timeout",
                 GetAgentSessionsResponseEndReason.DialFailed => "dial_failed",
@@ -89,6 +94,7 @@ namespace FishAudio
             {
                 "agent_hangup" => GetAgentSessionsResponseEndReason.AgentHangup,
                 "agent_join_timeout" => GetAgentSessionsResponseEndReason.AgentJoinTimeout,
+                "call_rejected" => GetAgentSessionsResponseEndReason.CallRejected,
                 "cancelled" => GetAgentSessionsResponseEndReason.Cancelled,
                 "conversation_timeout" => GetAgentSessionsResponseEndReason.ConversationTimeout,
                 "dial_failed" => GetAgentSessionsResponseEndReason.DialFailed,

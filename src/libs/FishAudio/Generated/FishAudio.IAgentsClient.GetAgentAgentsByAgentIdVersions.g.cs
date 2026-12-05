@@ -6,8 +6,9 @@ namespace FishAudio
     {
         /// <summary>
         /// List Agent Versions<br/>
-        /// The publish history, newest first. The highest version_number is what live<br/>
-        /// sessions run. Compare a version's config_hash with the draft's to detect<br/>
+        /// The publish history, newest first. The version with `is_live: true` is what<br/>
+        /// new sessions run; after a rollback it is not necessarily the highest<br/>
+        /// version_number. Compare a version's config_hash with the draft's to detect<br/>
         /// unpublished changes. A version published before a change in how the hash<br/>
         /// is computed keeps the hash it froze with; a publish that finds the draft<br/>
         /// unchanged realigns the live version's hash instead of creating an<br/>
@@ -39,8 +40,9 @@ namespace FishAudio
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Agent Versions<br/>
-        /// The publish history, newest first. The highest version_number is what live<br/>
-        /// sessions run. Compare a version's config_hash with the draft's to detect<br/>
+        /// The publish history, newest first. The version with `is_live: true` is what<br/>
+        /// new sessions run; after a rollback it is not necessarily the highest<br/>
+        /// version_number. Compare a version's config_hash with the draft's to detect<br/>
         /// unpublished changes. A version published before a change in how the hash<br/>
         /// is computed keeps the hash it froze with; a publish that finds the draft<br/>
         /// unchanged realigns the live version's hash instead of creating an<br/>

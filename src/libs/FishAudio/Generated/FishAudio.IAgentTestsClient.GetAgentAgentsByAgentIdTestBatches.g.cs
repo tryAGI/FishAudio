@@ -6,9 +6,11 @@ namespace FishAudio
     {
         /// <summary>
         /// List Test Batches<br/>
-        /// The agent's test batches, newest first, with their pass, fail and error<br/>
-        /// counts. Paginate with `cursor`, following `next_cursor` while `has_more` is<br/>
-        /// true.
+        /// The agent's test batches, newest first, with their counts by run status.<br/>
+        /// Batches are ordered by their newest run. Two batches whose runs were<br/>
+        /// created at the same time can come in either order of their `created_at`,<br/>
+        /// which is the time of a batch's first run. Paginate with `cursor`,<br/>
+        /// following `next_cursor` while `has_more` is true.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="cursor">
@@ -28,9 +30,11 @@ namespace FishAudio
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Test Batches<br/>
-        /// The agent's test batches, newest first, with their pass, fail and error<br/>
-        /// counts. Paginate with `cursor`, following `next_cursor` while `has_more` is<br/>
-        /// true.
+        /// The agent's test batches, newest first, with their counts by run status.<br/>
+        /// Batches are ordered by their newest run. Two batches whose runs were<br/>
+        /// created at the same time can come in either order of their `created_at`,<br/>
+        /// which is the time of a batch's first run. Paginate with `cursor`,<br/>
+        /// following `next_cursor` while `has_more` is true.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="cursor">

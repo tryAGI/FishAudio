@@ -42,6 +42,13 @@ namespace FishAudio
         public required global::System.DateTime PublishedAt { get; set; }
 
         /// <summary>
+        /// Whether this is the version new sessions run. Exactly one version of an agent is live, and after a rollback it is not necessarily the highest version_number.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("is_live")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required bool IsLive { get; set; }
+
+        /// <summary>
         /// The immutable configuration snapshot this version pinned at publish time.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("config")]
@@ -67,6 +74,9 @@ namespace FishAudio
         /// <param name="versionNumber"></param>
         /// <param name="configHash"></param>
         /// <param name="publishedAt"></param>
+        /// <param name="isLive">
+        /// Whether this is the version new sessions run. Exactly one version of an agent is live, and after a rollback it is not necessarily the highest version_number.
+        /// </param>
         /// <param name="config">
         /// The immutable configuration snapshot this version pinned at publish time.
         /// </param>
@@ -86,6 +96,7 @@ namespace FishAudio
             int versionNumber,
             string configHash,
             global::System.DateTime publishedAt,
+            bool isLive,
             global::FishAudio.PublicAgentConfigEntity config,
             bool created,
             string? versionTitle,
@@ -96,6 +107,7 @@ namespace FishAudio
             this.VersionDescription = versionDescription;
             this.ConfigHash = configHash ?? throw new global::System.ArgumentNullException(nameof(configHash));
             this.PublishedAt = publishedAt;
+            this.IsLive = isLive;
             this.Config = config ?? throw new global::System.ArgumentNullException(nameof(config));
             this.Created = created;
         }

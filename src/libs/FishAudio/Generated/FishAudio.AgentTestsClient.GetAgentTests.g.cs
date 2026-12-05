@@ -29,6 +29,7 @@ namespace FishAudio
             global::System.Net.Http.HttpClient httpClient,
             ref string? search,
             ref string? agentId,
+            ref string? folderId,
             ref global::FishAudio.GetAgentTestsTestType? testType,
             ref string? cursor,
             int? page,
@@ -39,6 +40,7 @@ namespace FishAudio
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string? search,
             string? agentId,
+            string? folderId,
             global::FishAudio.GetAgentTestsTestType? testType,
             string? cursor,
             int? page,
@@ -56,14 +58,19 @@ namespace FishAudio
         /// <summary>
         /// List Tests<br/>
         /// List your team's tests, newest first. Filter with `agent_id` to see the<br/>
-        /// tests attached to one agent. Paginate with `cursor` (follow `next_cursor`<br/>
-        /// while `has_more` is true) or with `page` for offset pagination with a<br/>
-        /// `total` count. The two are mutually exclusive.
+        /// tests attached to one agent, and with `folder_id` to see the tests in one<br/>
+        /// test folder. Tests outside any folder have a null `folder_id`. Paginate<br/>
+        /// with `cursor` (follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="search">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="agentId">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="folderId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="testType">
@@ -87,6 +94,7 @@ namespace FishAudio
         public async global::System.Threading.Tasks.Task<global::FishAudio.GetAgentTestsResponse> GetAgentTestsAsync(
             string? search = default,
             string? agentId = default,
+            string? folderId = default,
             global::FishAudio.GetAgentTestsTestType? testType = default,
             string? cursor = default,
             int? page = default,
@@ -98,6 +106,7 @@ namespace FishAudio
             var __response = await GetAgentTestsAsResponseAsync(
                 search: search,
                 agentId: agentId,
+                folderId: folderId,
                 testType: testType,
                 cursor: cursor,
                 page: page,
@@ -112,14 +121,19 @@ namespace FishAudio
         /// <summary>
         /// List Tests<br/>
         /// List your team's tests, newest first. Filter with `agent_id` to see the<br/>
-        /// tests attached to one agent. Paginate with `cursor` (follow `next_cursor`<br/>
-        /// while `has_more` is true) or with `page` for offset pagination with a<br/>
-        /// `total` count. The two are mutually exclusive.
+        /// tests attached to one agent, and with `folder_id` to see the tests in one<br/>
+        /// test folder. Tests outside any folder have a null `folder_id`. Paginate<br/>
+        /// with `cursor` (follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="search">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="agentId">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="folderId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="testType">
@@ -143,6 +157,7 @@ namespace FishAudio
         public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentTestsResponse>> GetAgentTestsAsResponseAsync(
             string? search = default,
             string? agentId = default,
+            string? folderId = default,
             global::FishAudio.GetAgentTestsTestType? testType = default,
             string? cursor = default,
             int? page = default,
@@ -157,6 +172,7 @@ namespace FishAudio
                 httpClient: HttpClient,
                 search: ref search,
                 agentId: ref agentId,
+                folderId: ref folderId,
                 testType: ref testType,
                 cursor: ref cursor,
                 page: page,
@@ -192,6 +208,7 @@ namespace FishAudio
                             __pathBuilder
                                 .AddOptionalParameter("search", search)
                                 .AddOptionalParameter("agent_id", agentId)
+                                .AddOptionalParameter("folder_id", folderId)
                                 .AddOptionalParameter("test_type", testType?.ToValueString())
                                 .AddOptionalParameter("cursor", cursor)
                                 .AddOptionalParameter("page", page?.ToString())
@@ -240,6 +257,7 @@ namespace FishAudio
                     httpRequestMessage: __httpRequest,
                     search: search,
                     agentId: agentId,
+                    folderId: folderId,
                     testType: testType,
                     cursor: cursor,
                     page: page,
@@ -434,13 +452,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_400 = global::FishAudio.GetAgentTestsResponse2.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse2.FromJson(__content_400, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_400 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_400 = global::FishAudio.GetAgentTestsResponse2.FromJson(__content_400, JsonSerializerContext);
+                                        __value_400 = __content_400 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse2.FromJson(__content_400, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -451,7 +469,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetAgentTestsResponse2>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_400 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_400 is { Length: > 0 } ? __content_400 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_400,
                                     responseBody: __content_400,
                                     responseObject: __value_400,
@@ -471,13 +489,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.GetAgentTestsResponse3.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::FishAudio.GetAgentTestsResponse3.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse3.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -488,10 +506,47 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetAgentTestsResponse3>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Request forbidden -- authorization will not help
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::FishAudio.GetAgentTestsResponse4? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentTestsResponse4>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -502,19 +557,19 @@ namespace FishAudio
                             {
                                 string? __content_404 = null;
                                 global::System.Exception? __exception_404 = null;
-                                global::FishAudio.GetAgentTestsResponse4? __value_404 = null;
+                                global::FishAudio.GetAgentTestsResponse5? __value_404 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = global::FishAudio.GetAgentTestsResponse4.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse5.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = global::FishAudio.GetAgentTestsResponse4.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse5.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -523,9 +578,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentTestsResponse4>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentTestsResponse5>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_404 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
@@ -539,19 +594,19 @@ namespace FishAudio
                             {
                                 string? __content_503 = null;
                                 global::System.Exception? __exception_503 = null;
-                                global::FishAudio.GetAgentTestsResponse5? __value_503 = null;
+                                global::FishAudio.GetAgentTestsResponse6? __value_503 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.GetAgentTestsResponse5.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse6.FromJson(__content_503, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_503 = global::FishAudio.GetAgentTestsResponse5.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetAgentTestsResponse6.FromJson(__content_503, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -560,9 +615,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentTestsResponse5>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentTestsResponse6>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_503,
                                     responseBody: __content_503,
                                     responseObject: __value_503,
@@ -605,7 +660,7 @@ namespace FishAudio
                                 {
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -650,7 +705,7 @@ namespace FishAudio
 
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

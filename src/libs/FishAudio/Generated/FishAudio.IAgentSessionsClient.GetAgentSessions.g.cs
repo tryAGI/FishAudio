@@ -6,11 +6,12 @@ namespace FishAudio
     {
         /// <summary>
         /// List Agent Sessions<br/>
-        /// List your team's sessions, newest first. Filter by agent, status, end<br/>
-        /// reason, caller number, SIP Call-ID, end user ID, call_sid, or creation<br/>
-        /// time. Paginate with `cursor` (recommended; follow `next_cursor` while<br/>
-        /// `has_more` is true) or with `page` for offset pagination with a `total`<br/>
-        /// count. The two are mutually exclusive.
+        /// List your team's sessions, newest first. Filter by agent, status,<br/>
+        /// conversation status, end reason, rejection reason, caller number, SIP<br/>
+        /// Call-ID, end user ID, call_sid, or creation time. Paginate with `cursor`<br/>
+        /// (recommended; follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="agentId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
@@ -19,6 +20,12 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="endReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="rejectionReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="conversationStatus">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="direction">
@@ -61,6 +68,8 @@ namespace FishAudio
             string? agentId = default,
             string? status = default,
             string? endReason = default,
+            string? rejectionReason = default,
+            string? conversationStatus = default,
             string? direction = default,
             string? callerNumber = default,
             string? sipCallId = default,
@@ -76,11 +85,12 @@ namespace FishAudio
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Agent Sessions<br/>
-        /// List your team's sessions, newest first. Filter by agent, status, end<br/>
-        /// reason, caller number, SIP Call-ID, end user ID, call_sid, or creation<br/>
-        /// time. Paginate with `cursor` (recommended; follow `next_cursor` while<br/>
-        /// `has_more` is true) or with `page` for offset pagination with a `total`<br/>
-        /// count. The two are mutually exclusive.
+        /// List your team's sessions, newest first. Filter by agent, status,<br/>
+        /// conversation status, end reason, rejection reason, caller number, SIP<br/>
+        /// Call-ID, end user ID, call_sid, or creation time. Paginate with `cursor`<br/>
+        /// (recommended; follow `next_cursor` while `has_more` is true) or with<br/>
+        /// `page` for offset pagination with a `total` count. The two are mutually<br/>
+        /// exclusive.
         /// </summary>
         /// <param name="agentId">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
@@ -89,6 +99,12 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="endReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="rejectionReason">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="conversationStatus">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="direction">
@@ -131,6 +147,8 @@ namespace FishAudio
             string? agentId = default,
             string? status = default,
             string? endReason = default,
+            string? rejectionReason = default,
+            string? conversationStatus = default,
             string? direction = default,
             string? callerNumber = default,
             string? sipCallId = default,

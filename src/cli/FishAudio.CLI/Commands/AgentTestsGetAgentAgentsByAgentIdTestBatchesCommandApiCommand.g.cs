@@ -50,9 +50,11 @@ internal static partial class AgentTestsGetAgentAgentsByAgentIdTestBatchesComman
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"get-agent-agents-by-agent-id-test-batches", @"List Test Batches
-The agent's test batches, newest first, with their pass, fail and error
-counts. Paginate with `cursor`, following `next_cursor` while `has_more` is
-true.");
+The agent's test batches, newest first, with their counts by run status.
+Batches are ordered by their newest run. Two batches whose runs were
+created at the same time can come in either order of their `created_at`,
+which is the time of a batch's first run. Paginate with `cursor`,
+following `next_cursor` while `has_more` is true.");
                         command.Arguments.Add(AgentId);
                         command.Options.Add(Cursor);
                         command.Options.Add(PageSize);

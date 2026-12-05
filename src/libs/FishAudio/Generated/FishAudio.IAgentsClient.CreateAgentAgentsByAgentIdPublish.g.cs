@@ -9,7 +9,8 @@ namespace FishAudio
         /// Freeze the current draft into an immutable version and make it the live<br/>
         /// configuration for new sessions. Each new version gets the next<br/>
         /// version_number. If the draft already matches the live version, no version<br/>
-        /// is created and the live version comes back with `created: false`.<br/>
+        /// is created and the live version comes back with `created: false`. A publish<br/>
+        /// that creates a version is recorded, see List Deployments.<br/>
         /// The response describes what was published:<br/>
         /// - `version_number` and `config_hash` identify the version.<br/>
         /// - `config` is the configuration exactly as published. Check your<br/>
@@ -54,7 +55,8 @@ namespace FishAudio
         /// Freeze the current draft into an immutable version and make it the live<br/>
         /// configuration for new sessions. Each new version gets the next<br/>
         /// version_number. If the draft already matches the live version, no version<br/>
-        /// is created and the live version comes back with `created: false`.<br/>
+        /// is created and the live version comes back with `created: false`. A publish<br/>
+        /// that creates a version is recorded, see List Deployments.<br/>
         /// The response describes what was published:<br/>
         /// - `version_number` and `config_hash` identify the version.<br/>
         /// - `config` is the configuration exactly as published. Check your<br/>
@@ -99,7 +101,8 @@ namespace FishAudio
         /// Freeze the current draft into an immutable version and make it the live<br/>
         /// configuration for new sessions. Each new version gets the next<br/>
         /// version_number. If the draft already matches the live version, no version<br/>
-        /// is created and the live version comes back with `created: false`.<br/>
+        /// is created and the live version comes back with `created: false`. A publish<br/>
+        /// that creates a version is recorded, see List Deployments.<br/>
         /// The response describes what was published:<br/>
         /// - `version_number` and `config_hash` identify the version.<br/>
         /// - `config` is the configuration exactly as published. Check your<br/>

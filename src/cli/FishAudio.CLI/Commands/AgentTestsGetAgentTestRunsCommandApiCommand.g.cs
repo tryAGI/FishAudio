@@ -85,8 +85,9 @@ internal static partial class AgentTestsGetAgentTestRunsCommandApiCommand
     {
         var command = new Command(commandName ?? @"get-agent-test-runs", @"List Test Runs
 Your team's test runs, newest first, filtered by agent, test, batch,
-status or test type. Items leave out the conversation and the judge's
-output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those.
+status or test type. `status` takes one value, so `status=error` lists
+the runs that ended in an error and leaves out the `cancelled` ones. Items
+leave out the conversation and the judge's output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those.
 Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or
 with `page` for offset pagination with a `total` count. The two are
 mutually exclusive.");

@@ -28,12 +28,14 @@ namespace FishAudio
         partial void PrepareGetAgentAgentsByAgentIdTestBatchesByBatchIdArguments(
             global::System.Net.Http.HttpClient httpClient,
             ref string agentId,
-            ref string batchId);
+            ref string batchId,
+            ref bool? includeRuns);
         partial void PrepareGetAgentAgentsByAgentIdTestBatchesByBatchIdRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string agentId,
-            string batchId);
+            string batchId,
+            bool? includeRuns);
         partial void ProcessGetAgentAgentsByAgentIdTestBatchesByBatchIdResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -45,28 +47,37 @@ namespace FishAudio
 
         /// <summary>
         /// Get Test Batch<br/>
-        /// The runs of one batch with their pass, fail and error counts. `status` is<br/>
-        /// `running` until every run has finished, then `completed`.
+        /// One batch with its counts by run status and, unless `include_runs=false`,<br/>
+        /// its runs in full. `status` is `running` until every run has finished, then<br/>
+        /// `completed`. `run_count - queued - running` runs have finished so far.<br/>
+        /// Once it is completed, list the runs that did not pass with<br/>
+        /// `GET /v1/agent/test-runs?batch_id=&lt;batch_id&gt;` and `status=failed`,<br/>
+        /// `status=error` or `status=cancelled`.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="batchId"></param>
+        /// <param name="includeRuns">
+        /// Default Value: true
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
         /// <remarks>
         /// curl --request GET \<br/>
-        ///   --url https://api.fish.audio/v1/agent/agents/&lt;agent-id&gt;/test-batches/&lt;batch-id&gt; \<br/>
+        ///   --url 'https://api.fish.audio/v1/agent/agents/&lt;agent-id&gt;/test-batches/&lt;batch-id&gt;?include_runs=false' \<br/>
         ///   --header 'Authorization: Bearer &lt;token&gt;'
         /// </remarks>
-        public async global::System.Threading.Tasks.Task<global::FishAudio.GetAgentAgentsTestBatchesResponse6> GetAgentAgentsByAgentIdTestBatchesByBatchIdAsync(
+        public async global::System.Threading.Tasks.Task<global::FishAudio.GetAgentAgentsTestBatchesResponse7> GetAgentAgentsByAgentIdTestBatchesByBatchIdAsync(
             string agentId,
             string batchId,
+            bool? includeRuns = default,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await GetAgentAgentsByAgentIdTestBatchesByBatchIdAsResponseAsync(
                 agentId: agentId,
                 batchId: batchId,
+                includeRuns: includeRuns,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -75,22 +86,30 @@ namespace FishAudio
         }
         /// <summary>
         /// Get Test Batch<br/>
-        /// The runs of one batch with their pass, fail and error counts. `status` is<br/>
-        /// `running` until every run has finished, then `completed`.
+        /// One batch with its counts by run status and, unless `include_runs=false`,<br/>
+        /// its runs in full. `status` is `running` until every run has finished, then<br/>
+        /// `completed`. `run_count - queued - running` runs have finished so far.<br/>
+        /// Once it is completed, list the runs that did not pass with<br/>
+        /// `GET /v1/agent/test-runs?batch_id=&lt;batch_id&gt;` and `status=failed`,<br/>
+        /// `status=error` or `status=cancelled`.
         /// </summary>
         /// <param name="agentId"></param>
         /// <param name="batchId"></param>
+        /// <param name="includeRuns">
+        /// Default Value: true
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
         /// <remarks>
         /// curl --request GET \<br/>
-        ///   --url https://api.fish.audio/v1/agent/agents/&lt;agent-id&gt;/test-batches/&lt;batch-id&gt; \<br/>
+        ///   --url 'https://api.fish.audio/v1/agent/agents/&lt;agent-id&gt;/test-batches/&lt;batch-id&gt;?include_runs=false' \<br/>
         ///   --header 'Authorization: Bearer &lt;token&gt;'
         /// </remarks>
-        public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentAgentsTestBatchesResponse6>> GetAgentAgentsByAgentIdTestBatchesByBatchIdAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentAgentsTestBatchesResponse7>> GetAgentAgentsByAgentIdTestBatchesByBatchIdAsResponseAsync(
             string agentId,
             string batchId,
+            bool? includeRuns = default,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -99,7 +118,8 @@ namespace FishAudio
             PrepareGetAgentAgentsByAgentIdTestBatchesByBatchIdArguments(
                 httpClient: HttpClient,
                 agentId: ref agentId,
-                batchId: ref batchId);
+                batchId: ref batchId,
+                includeRuns: ref includeRuns);
 
 
             var __authorizations = global::FishAudio.EndPointSecurityResolver.ResolveAuthorizations(
@@ -127,6 +147,9 @@ namespace FishAudio
                             var __pathBuilder = new global::FishAudio.PathBuilder(
                                 path: $"/v1/agent/agents/{agentId}/test-batches/{batchId}",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("include_runs", includeRuns?.ToString().ToLowerInvariant())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::FishAudio.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -168,7 +191,8 @@ namespace FishAudio
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
                     agentId: agentId,
-                    batchId: batchId);
+                    batchId: batchId,
+                    includeRuns: includeRuns);
 
                 return __httpRequest;
             }
@@ -352,19 +376,19 @@ namespace FishAudio
                             {
                                 string? __content_401 = null;
                                 global::System.Exception? __exception_401 = null;
-                                global::FishAudio.GetAgentAgentsTestBatchesResponse7? __value_401 = null;
+                                global::FishAudio.GetAgentAgentsTestBatchesResponse8? __value_401 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.GetAgentAgentsTestBatchesResponse7.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse8.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::FishAudio.GetAgentAgentsTestBatchesResponse7.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse8.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -373,12 +397,49 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentAgentsTestBatchesResponse7>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentAgentsTestBatchesResponse8>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Request forbidden -- authorization will not help
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::FishAudio.GetAgentAgentsTestBatchesResponse9? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse9.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse9.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentAgentsTestBatchesResponse9>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -389,19 +450,19 @@ namespace FishAudio
                             {
                                 string? __content_404 = null;
                                 global::System.Exception? __exception_404 = null;
-                                global::FishAudio.GetAgentAgentsTestBatchesResponse8? __value_404 = null;
+                                global::FishAudio.GetAgentAgentsTestBatchesResponse10? __value_404 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = global::FishAudio.GetAgentAgentsTestBatchesResponse8.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse10.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = global::FishAudio.GetAgentAgentsTestBatchesResponse8.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse10.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -410,9 +471,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentAgentsTestBatchesResponse8>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentAgentsTestBatchesResponse10>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_404 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
@@ -426,19 +487,19 @@ namespace FishAudio
                             {
                                 string? __content_503 = null;
                                 global::System.Exception? __exception_503 = null;
-                                global::FishAudio.GetAgentAgentsTestBatchesResponse9? __value_503 = null;
+                                global::FishAudio.GetAgentAgentsTestBatchesResponse11? __value_503 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.GetAgentAgentsTestBatchesResponse9.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse11.FromJson(__content_503, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_503 = global::FishAudio.GetAgentAgentsTestBatchesResponse9.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetAgentAgentsTestBatchesResponse11.FromJson(__content_503, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -447,9 +508,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentAgentsTestBatchesResponse9>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetAgentAgentsTestBatchesResponse11>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_503,
                                     responseBody: __content_503,
                                     responseObject: __value_503,
@@ -480,9 +541,9 @@ namespace FishAudio
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::FishAudio.GetAgentAgentsTestBatchesResponse6.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::FishAudio.GetAgentAgentsTestBatchesResponse7.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentAgentsTestBatchesResponse6>(
+                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentAgentsTestBatchesResponse7>(
                                         statusCode: __response.StatusCode,
                                         headers: global::FishAudio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -492,7 +553,7 @@ namespace FishAudio
                                 {
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -512,9 +573,9 @@ namespace FishAudio
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::FishAudio.GetAgentAgentsTestBatchesResponse6.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::FishAudio.GetAgentAgentsTestBatchesResponse7.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentAgentsTestBatchesResponse6>(
+                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetAgentAgentsTestBatchesResponse7>(
                                         statusCode: __response.StatusCode,
                                         headers: global::FishAudio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -537,7 +598,7 @@ namespace FishAudio
 
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

@@ -13,7 +13,13 @@ internal static partial class AgentSessionsGetAgentSessionsBySessionIdCommandApi
         Description = @"",
     };
 
-                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetAgentSessionsResponse5 value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+    private static Option<string?> Include { get; } = new(
+        name: @"--include")
+    {
+        Description = @"Comma-separated extra sections to return. Allowed values: `turns` (per-turn latency; without it `turns` is null). Any other value answers 400.",
+    };
+
+                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetAgentSessionsResponse6 value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -29,7 +35,7 @@ internal static partial class AgentSessionsGetAgentSessionsBySessionIdCommandApi
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetAgentSessionsResponse5 value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetAgentSessionsResponse6 value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 
@@ -39,19 +45,23 @@ internal static partial class AgentSessionsGetAgentSessionsBySessionIdCommandApi
     {
         var command = new Command(commandName ?? @"get-agent-sessions-by-session-id", @"Get Agent Session
 Fetch one session's full detail: status, timing, and the conversation
-timeline (transcript turns interleaved with tool calls, in order).");
+timeline (transcript turns interleaved with tool calls, in order). Add
+`include=turns` for each turn's latency; it is not returned by default.");
                         command.Arguments.Add(SessionId);
+                        command.Options.Add(Include);
 
 
         command.SetAction(async (ParseResult parseResult, CancellationToken cancellationToken) =>
             await CliRuntime.RunAsync(async () =>
             {
                         var sessionId = parseResult.GetRequiredValue(SessionId);
+                        var include = parseResult.GetValue(Include);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
 
                                 var response = await client.AgentSessions.GetAgentSessionsBySessionIdAsync(
                                     sessionId: sessionId,
+                                    include: include,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 

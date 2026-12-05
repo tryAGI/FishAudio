@@ -53,7 +53,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -77,9 +77,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -94,7 +98,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -129,7 +133,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
@@ -194,7 +198,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -218,9 +222,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -235,7 +243,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -270,7 +278,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
@@ -583,13 +591,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -600,7 +608,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse2>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
@@ -620,13 +628,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_402 = global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_402 = global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -637,10 +645,47 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse3>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_402 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_402 is { Length: > 0 } ? __content_402 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_402,
                                     responseBody: __content_402,
                                     responseObject: __value_402,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Request forbidden -- authorization will not help
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::FishAudio.GetTtsLiveWithTimestampResponse4? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse4>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -651,19 +696,19 @@ namespace FishAudio
                             {
                                 string? __content_503 = null;
                                 global::System.Exception? __exception_503 = null;
-                                global::FishAudio.GetTtsLiveWithTimestampResponse4? __value_503 = null;
+                                global::FishAudio.GetTtsLiveWithTimestampResponse5? __value_503 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_503 = global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -672,9 +717,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse4>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse5>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_503,
                                     responseBody: __content_503,
                                     responseObject: __value_503,
@@ -717,7 +762,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -750,7 +795,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -774,9 +819,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -791,7 +840,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <returns>The response metadata and an unbuffered body stream. The caller must dispose Body to release the HTTP response.</returns>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -827,7 +876,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
@@ -1140,13 +1189,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1157,7 +1206,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse2>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
@@ -1177,13 +1226,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_402 = global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_402 = global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1194,10 +1243,47 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse3>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_402 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_402 is { Length: > 0 } ? __content_402 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_402,
                                     responseBody: __content_402,
                                     responseObject: __value_402,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Request forbidden -- authorization will not help
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::FishAudio.GetTtsLiveWithTimestampResponse4? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse4>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -1208,19 +1294,19 @@ namespace FishAudio
                             {
                                 string? __content_503 = null;
                                 global::System.Exception? __exception_503 = null;
-                                global::FishAudio.GetTtsLiveWithTimestampResponse4? __value_503 = null;
+                                global::FishAudio.GetTtsLiveWithTimestampResponse5? __value_503 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_503 = global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1229,9 +1315,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse4>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse5>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_503,
                                     responseBody: __content_503,
                                     responseObject: __value_503,
@@ -1278,7 +1364,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1311,7 +1397,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -1335,9 +1421,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -1352,7 +1442,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -1387,7 +1477,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
@@ -1700,13 +1790,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_401 = global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
+                                        __value_401 = __content_401 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse2.FromJson(__content_401, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1717,7 +1807,7 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse2>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_401 is { Length: > 0 } ? __content_401 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_401,
                                     responseBody: __content_401,
                                     responseObject: __value_401,
@@ -1737,13 +1827,13 @@ namespace FishAudio
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_402 = global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_402 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_402 = global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
+                                        __value_402 = __content_402 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse3.FromJson(__content_402, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1754,10 +1844,47 @@ namespace FishAudio
 
                                 throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse3>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_402 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_402 is { Length: > 0 } ? __content_402 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_402,
                                     responseBody: __content_402,
                                     responseObject: __value_402,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Request forbidden -- authorization will not help
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::FishAudio.GetTtsLiveWithTimestampResponse4? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse4>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -1768,19 +1895,19 @@ namespace FishAudio
                             {
                                 string? __content_503 = null;
                                 global::System.Exception? __exception_503 = null;
-                                global::FishAudio.GetTtsLiveWithTimestampResponse4? __value_503 = null;
+                                global::FishAudio.GetTtsLiveWithTimestampResponse5? __value_503 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_503 = global::FishAudio.GetTtsLiveWithTimestampResponse4.FromJson(__content_503, JsonSerializerContext);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::FishAudio.GetTtsLiveWithTimestampResponse5.FromJson(__content_503, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1789,9 +1916,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse4>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetTtsLiveWithTimestampResponse5>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_503,
                                     responseBody: __content_503,
                                     responseObject: __value_503,
@@ -1871,7 +1998,7 @@ namespace FishAudio
 
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
