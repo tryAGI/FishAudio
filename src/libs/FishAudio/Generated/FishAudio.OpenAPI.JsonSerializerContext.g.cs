@@ -19,9 +19,20 @@ namespace FishAudio
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateKeyRevokeResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateKeyRevokeResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponseKeyType), TypeInfoPropertyName = "GetKeySelfResponseKeyType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponseSpendLimitReset), TypeInfoPropertyName = "GetKeySelfResponseSpendLimitReset2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponse4))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponseKeyType?), TypeInfoPropertyName = "NullableGetKeySelfResponseKeyType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetKeySelfResponseSpendLimitReset?), TypeInfoPropertyName = "NullableGetKeySelfResponseSpendLimitReset2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     internal sealed partial class OpenAPISourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
@@ -78,6 +89,8 @@ namespace FishAudio
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
+            options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
+            options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<bool?, string>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<global::System.Collections.Generic.IList<byte[]>, byte[]>());
@@ -107,6 +120,7 @@ namespace FishAudio
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
             options.Converters.Add(new global::FishAudio.JsonConverters.UnixTimestampJsonConverter());
+            options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
 
         private static global::System.Text.Json.JsonSerializerOptions CreateDefaultOptions()
@@ -119,6 +133,48 @@ namespace FishAudio
             AddConverters(options);
 
             return options;
+        }
+
+
+        private sealed class LazyEnumJsonConverterFactory : global::System.Text.Json.Serialization.JsonConverterFactory
+        {
+            public override bool CanConvert(global::System.Type typeToConvert)
+            {
+                return
+                    typeToConvert == typeof(global::FishAudio.GetKeySelfResponseKeyType)
+
+                    || typeToConvert == typeof(global::FishAudio.GetKeySelfResponseKeyType?)
+
+                    || typeToConvert == typeof(global::FishAudio.GetKeySelfResponseSpendLimitReset)
+
+                    || typeToConvert == typeof(global::FishAudio.GetKeySelfResponseSpendLimitReset?);
+            }
+
+            public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
+                global::System.Type typeToConvert,
+                global::System.Text.Json.JsonSerializerOptions options)
+            {
+                if (typeToConvert == typeof(global::FishAudio.GetKeySelfResponseKeyType))
+                {
+                    return new global::FishAudio.JsonConverters.GetKeySelfResponseKeyTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::FishAudio.GetKeySelfResponseKeyType?))
+                {
+                    return new global::FishAudio.JsonConverters.GetKeySelfResponseKeyTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::FishAudio.GetKeySelfResponseSpendLimitReset))
+                {
+                    return new global::FishAudio.JsonConverters.GetKeySelfResponseSpendLimitResetJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::FishAudio.GetKeySelfResponseSpendLimitReset?))
+                {
+                    return new global::FishAudio.JsonConverters.GetKeySelfResponseSpendLimitResetNullableJsonConverter();
+                }
+                throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
+            }
         }
 
         private sealed class LazyChunkResolver : global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver

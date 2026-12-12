@@ -11,9 +11,10 @@ internal static partial class AgentBackgroundSoundsApiGroupCommand
     public static Command Create()
     {
         var command = new Command(@"agent-background-sounds", @"Agent Background Sounds endpoint commands.");
-                         command.Subcommands.Add(AgentBackgroundSoundsCreateAgentBackgroundSoundsCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentBackgroundSoundsDeleteAgentBackgroundSoundsByAssetIdCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentBackgroundSoundsGetAgentBackgroundSoundsCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentBackgroundSoundsAgentsBackgroundSoundsCreateCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentBackgroundSoundsAgentsBackgroundSoundsDeleteCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentBackgroundSoundsAgentsBackgroundSoundsGetPreviewCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentBackgroundSoundsAgentsBackgroundSoundsListCommandApiCommand.Create());
         CustomizeCommand(ref command);
         return command;
     }

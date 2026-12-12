@@ -79,6 +79,20 @@ namespace FishAudio
         public required global::FishAudio.PublicPhoneNumberEntityStatus Status { get; set; }
 
         /// <summary>
+        /// Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number's daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team's owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("status_reason")]
+        public global::FishAudio.PublicPhoneNumberEntityStatusReason? StatusReason { get; set; }
+
+        /// <summary>
+        /// When the number is released if its fee is still unpaid, set while `status_reason` is `out_of_credit`. The first daily check after this time releases it. `null` for every other number.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("unpaid_release_at")]
+        public global::System.DateTime? UnpaidReleaseAt { get; set; }
+
+        /// <summary>
         /// What failed when status is `error`; empty otherwise.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status_detail")]
@@ -132,6 +146,34 @@ namespace FishAudio
         public global::System.Collections.Generic.Dictionary<string, string>? TerminationHeaders { get; set; }
 
         /// <summary>
+        /// `whatsapp` numbers: the phone number id at Meta (the one in the Meta app's WhatsApp settings). `null` for every other provider.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("whatsapp_phone_number_id")]
+        public string? WhatsappPhoneNumberId { get; set; }
+
+        /// <summary>
+        /// `whatsapp` numbers: id of the WhatsApp account (WABA connection) this number belongs to. `null` for every other provider.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("whatsapp_account_id")]
+        public string? WhatsappAccountId { get; set; }
+
+        /// <summary>
+        /// `whatsapp` numbers: the four switches, all keys always present (a key never set reads as its default: calling, messaging and typing indicator on, audio reply off). Change them with `PATCH /v1/agent/phone-numbers/{phone_number_id}`. `null` for every other provider.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("whatsapp_settings")]
+        public global::FishAudio.PublicWhatsAppSettings? WhatsappSettings { get; set; }
+
+        /// <summary>
+        /// Imported `sip` numbers: point your trunk's origination (inbound calls) at this address. `null` for other numbers.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sip_origination_uri")]
+        public string? SipOriginationUri { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("created_at")]
@@ -178,6 +220,14 @@ namespace FishAudio
         /// <param name="callerIdSyncError">
         /// Why the last synchronization failed; empty otherwise.
         /// </param>
+        /// <param name="statusReason">
+        /// Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number's daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team's owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="unpaidReleaseAt">
+        /// When the number is released if its fee is still unpaid, set while `status_reason` is `out_of_credit`. The first daily check after this time releases it. `null` for every other number.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="statusDetail">
         /// What failed when status is `error`; empty otherwise.
         /// </param>
@@ -207,6 +257,22 @@ namespace FishAudio
         /// <param name="terminationHeaders">
         /// Imported `sip` numbers: custom SIP headers added to every outbound INVITE through the termination.
         /// </param>
+        /// <param name="whatsappPhoneNumberId">
+        /// `whatsapp` numbers: the phone number id at Meta (the one in the Meta app's WhatsApp settings). `null` for every other provider.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="whatsappAccountId">
+        /// `whatsapp` numbers: id of the WhatsApp account (WABA connection) this number belongs to. `null` for every other provider.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="whatsappSettings">
+        /// `whatsapp` numbers: the four switches, all keys always present (a key never set reads as its default: calling, messaging and typing indicator on, audio reply off). Change them with `PATCH /v1/agent/phone-numbers/{phone_number_id}`. `null` for every other provider.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="sipOriginationUri">
+        /// Imported `sip` numbers: point your trunk's origination (inbound calls) at this address. `null` for other numbers.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -223,6 +289,8 @@ namespace FishAudio
             global::FishAudio.PublicPhoneNumberEntityTransferCallerId? transferCallerId,
             global::FishAudio.PublicPhoneNumberEntityCallerIdSyncStatus? callerIdSyncStatus,
             string? callerIdSyncError,
+            global::FishAudio.PublicPhoneNumberEntityStatusReason? statusReason,
+            global::System.DateTime? unpaidReleaseAt,
             string? statusDetail,
             bool? supportsOutbound,
             string? terminationUri,
@@ -230,7 +298,11 @@ namespace FishAudio
             global::System.Collections.Generic.IList<string>? inboundAllowedAddresses,
             string? terminationTransport,
             string? terminationAuthUsername,
-            global::System.Collections.Generic.Dictionary<string, string>? terminationHeaders)
+            global::System.Collections.Generic.Dictionary<string, string>? terminationHeaders,
+            string? whatsappPhoneNumberId,
+            string? whatsappAccountId,
+            global::FishAudio.PublicWhatsAppSettings? whatsappSettings,
+            string? sipOriginationUri)
         {
             this.PhoneNumberId = phoneNumberId ?? throw new global::System.ArgumentNullException(nameof(phoneNumberId));
             this.WorkspaceId = workspaceId ?? throw new global::System.ArgumentNullException(nameof(workspaceId));
@@ -242,6 +314,8 @@ namespace FishAudio
             this.CallerIdSyncStatus = callerIdSyncStatus;
             this.CallerIdSyncError = callerIdSyncError;
             this.Status = status;
+            this.StatusReason = statusReason;
+            this.UnpaidReleaseAt = unpaidReleaseAt;
             this.StatusDetail = statusDetail;
             this.SupportsOutbound = supportsOutbound;
             this.TerminationUri = terminationUri;
@@ -250,6 +324,10 @@ namespace FishAudio
             this.TerminationTransport = terminationTransport;
             this.TerminationAuthUsername = terminationAuthUsername;
             this.TerminationHeaders = terminationHeaders;
+            this.WhatsappPhoneNumberId = whatsappPhoneNumberId;
+            this.WhatsappAccountId = whatsappAccountId;
+            this.WhatsappSettings = whatsappSettings;
+            this.SipOriginationUri = sipOriginationUri;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
         }

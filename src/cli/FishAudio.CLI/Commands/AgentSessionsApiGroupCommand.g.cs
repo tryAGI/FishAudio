@@ -11,11 +11,13 @@ internal static partial class AgentSessionsApiGroupCommand
     public static Command Create()
     {
         var command = new Command(@"agent-sessions", @"Agent Sessions endpoint commands.");
-                         command.Subcommands.Add(AgentSessionsCreateAgentSessionsCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentSessionsCreateAgentSessionsBySessionIdEndCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentSessionsGetAgentSessionsCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentSessionsGetAgentSessionsBySessionIdCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentSessionsGetAgentSessionsBySessionIdRecordingCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentSessionsAgentsSessionsCreateCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentSessionsAgentsSessionsEndCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentSessionsAgentsSessionsGetCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentSessionsAgentsSessionsGetRecordingCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentSessionsAgentsSessionsListCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentSessionsAgentsSessionsListenCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentSessionsAgentsSessionsRerunAnalysisCommandApiCommand.Create());
         CustomizeCommand(ref command);
         return command;
     }

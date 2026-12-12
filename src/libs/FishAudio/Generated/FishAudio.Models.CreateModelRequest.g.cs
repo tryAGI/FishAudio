@@ -97,8 +97,8 @@ namespace FishAudio
         public bool? EnhanceAudioQuality { get; set; }
 
         /// <summary>
-        /// Generate default text<br/>
-        /// Default Value: false
+        /// Verified Voice Design uploads reuse the first preview unless false. Other uploads generate a new sample only when true.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("generate_sample")]
         public bool? GenerateSample { get; set; }
@@ -150,8 +150,8 @@ namespace FishAudio
         /// Default Value: true
         /// </param>
         /// <param name="generateSample">
-        /// Generate default text<br/>
-        /// Default Value: false
+        /// Verified Voice Design uploads reuse the first preview unless false. Other uploads generate a new sample only when true.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="type">
         /// Model type, tts is for text to speech

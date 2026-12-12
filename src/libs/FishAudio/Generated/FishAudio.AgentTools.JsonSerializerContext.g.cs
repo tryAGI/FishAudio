@@ -14,6 +14,7 @@ namespace FishAudio
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<object>), TypeInfoPropertyName = "SystemCollectionsGeneric_ObjectList")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
@@ -40,58 +41,85 @@ namespace FishAudio
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::FishAudio.AgentWebhookMockResponsePayload>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolCreatePayloadExecutionMode), TypeInfoPropertyName = "PublicAgentToolCreatePayloadExecutionMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentWebhookToolSigningStatus))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolWarning))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicToolHeader))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicToolHeaderKind), TypeInfoPropertyName = "PublicToolHeaderKind2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayload))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayloadParameterMode), TypeInfoPropertyName = "PublicAgentToolUpdatePayloadParameterMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayloadMethod), TypeInfoPropertyName = "PublicAgentToolUpdatePayloadMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::FishAudio.PublicToolHeaderInput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicToolHeaderInput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayloadErrorHandling), TypeInfoPropertyName = "PublicAgentToolUpdatePayloadErrorHandling2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayloadExecutionMode), TypeInfoPropertyName = "PublicAgentToolUpdatePayloadExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicToolHeaderInputKind), TypeInfoPropertyName = "PublicToolHeaderInputKind2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentWebhookToolSigningSecretRotatePayload))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::FishAudio.PublicDependentAgent>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::FishAudio.PublicAgentToolSummary>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse2))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse3))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse4))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse5))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseToolType), TypeInfoPropertyName = "CreateAgentToolsResponseToolType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseMethod), TypeInfoPropertyName = "CreateAgentToolsResponseMethod2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseParameterMode), TypeInfoPropertyName = "CreateAgentToolsResponseParameterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseToolType), TypeInfoPropertyName = "AgentsToolsCreateResponseToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseMethod), TypeInfoPropertyName = "AgentsToolsCreateResponseMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseParameterMode), TypeInfoPropertyName = "AgentsToolsCreateResponseParameterMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::FishAudio.PublicToolHeader>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseErrorHandling), TypeInfoPropertyName = "CreateAgentToolsResponseErrorHandling2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseExecutionMode), TypeInfoPropertyName = "CreateAgentToolsResponseExecutionMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponse2))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponse3))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponse4))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse6))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseToolType), TypeInfoPropertyName = "GetAgentToolsResponseToolType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseMethod), TypeInfoPropertyName = "GetAgentToolsResponseMethod2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseParameterMode), TypeInfoPropertyName = "GetAgentToolsResponseParameterMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseErrorHandling), TypeInfoPropertyName = "GetAgentToolsResponseErrorHandling2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseExecutionMode), TypeInfoPropertyName = "GetAgentToolsResponseExecutionMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse7))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse8))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponse9))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseToolType), TypeInfoPropertyName = "PatchAgentToolsResponseToolType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseMethod), TypeInfoPropertyName = "PatchAgentToolsResponseMethod2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseParameterMode), TypeInfoPropertyName = "PatchAgentToolsResponseParameterMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseErrorHandling), TypeInfoPropertyName = "PatchAgentToolsResponseErrorHandling2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseExecutionMode), TypeInfoPropertyName = "PatchAgentToolsResponseExecutionMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponse2))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponse3))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponse4))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponse5))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponse6))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.DeleteAgentToolsResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.DeleteAgentToolsResponse2))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.DeleteAgentToolsResponse3))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.DeleteAgentToolsResponse4))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsAgentsResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsAgentsResponse2))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsAgentsResponse3))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsAgentsResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseErrorHandling), TypeInfoPropertyName = "AgentsToolsCreateResponseErrorHandling2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseExecutionMode), TypeInfoPropertyName = "AgentsToolsCreateResponseExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::FishAudio.PublicAgentToolWarning>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseToolType), TypeInfoPropertyName = "AgentsToolsGetResponseToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseMethod), TypeInfoPropertyName = "AgentsToolsGetResponseMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseParameterMode), TypeInfoPropertyName = "AgentsToolsGetResponseParameterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseErrorHandling), TypeInfoPropertyName = "AgentsToolsGetResponseErrorHandling2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseExecutionMode), TypeInfoPropertyName = "AgentsToolsGetResponseExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseToolType), TypeInfoPropertyName = "AgentsToolsUpdateResponseToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseMethod), TypeInfoPropertyName = "AgentsToolsUpdateResponseMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseParameterMode), TypeInfoPropertyName = "AgentsToolsUpdateResponseParameterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseErrorHandling), TypeInfoPropertyName = "AgentsToolsUpdateResponseErrorHandling2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseExecutionMode), TypeInfoPropertyName = "AgentsToolsUpdateResponseExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeleteResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsTestResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeleteSigningSecretResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeleteSigningSecretResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeleteSigningSecretResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeleteSigningSecretResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeleteSigningSecretResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsRotateSigningSecretResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsRotateSigningSecretResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsRotateSigningSecretResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsRotateSigningSecretResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsRotateSigningSecretResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsRotateSigningSecretResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeletePreviousSigningSecretResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeletePreviousSigningSecretResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeletePreviousSigningSecretResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeletePreviousSigningSecretResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsDeletePreviousSigningSecretResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListAgentsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListAgentsResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListAgentsResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsListAgentsResponse4))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
@@ -109,27 +137,31 @@ namespace FishAudio
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayloadMethod?), TypeInfoPropertyName = "NullablePublicAgentToolUpdatePayloadMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayloadErrorHandling?), TypeInfoPropertyName = "NullablePublicAgentToolUpdatePayloadErrorHandling2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicAgentToolUpdatePayloadExecutionMode?), TypeInfoPropertyName = "NullablePublicAgentToolUpdatePayloadExecutionMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseToolType?), TypeInfoPropertyName = "NullableCreateAgentToolsResponseToolType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseMethod?), TypeInfoPropertyName = "NullableCreateAgentToolsResponseMethod2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseParameterMode?), TypeInfoPropertyName = "NullableCreateAgentToolsResponseParameterMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseErrorHandling?), TypeInfoPropertyName = "NullableCreateAgentToolsResponseErrorHandling2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.CreateAgentToolsResponseExecutionMode?), TypeInfoPropertyName = "NullableCreateAgentToolsResponseExecutionMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseToolType?), TypeInfoPropertyName = "NullableGetAgentToolsResponseToolType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseMethod?), TypeInfoPropertyName = "NullableGetAgentToolsResponseMethod2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseParameterMode?), TypeInfoPropertyName = "NullableGetAgentToolsResponseParameterMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseErrorHandling?), TypeInfoPropertyName = "NullableGetAgentToolsResponseErrorHandling2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.GetAgentToolsResponseExecutionMode?), TypeInfoPropertyName = "NullableGetAgentToolsResponseExecutionMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseToolType?), TypeInfoPropertyName = "NullablePatchAgentToolsResponseToolType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseMethod?), TypeInfoPropertyName = "NullablePatchAgentToolsResponseMethod2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseParameterMode?), TypeInfoPropertyName = "NullablePatchAgentToolsResponseParameterMode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseErrorHandling?), TypeInfoPropertyName = "NullablePatchAgentToolsResponseErrorHandling2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PatchAgentToolsResponseExecutionMode?), TypeInfoPropertyName = "NullablePatchAgentToolsResponseExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.PublicToolHeaderInputKind?), TypeInfoPropertyName = "NullablePublicToolHeaderInputKind2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseToolType?), TypeInfoPropertyName = "NullableAgentsToolsCreateResponseToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseMethod?), TypeInfoPropertyName = "NullableAgentsToolsCreateResponseMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseParameterMode?), TypeInfoPropertyName = "NullableAgentsToolsCreateResponseParameterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseErrorHandling?), TypeInfoPropertyName = "NullableAgentsToolsCreateResponseErrorHandling2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsCreateResponseExecutionMode?), TypeInfoPropertyName = "NullableAgentsToolsCreateResponseExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseToolType?), TypeInfoPropertyName = "NullableAgentsToolsGetResponseToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseMethod?), TypeInfoPropertyName = "NullableAgentsToolsGetResponseMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseParameterMode?), TypeInfoPropertyName = "NullableAgentsToolsGetResponseParameterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseErrorHandling?), TypeInfoPropertyName = "NullableAgentsToolsGetResponseErrorHandling2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsGetResponseExecutionMode?), TypeInfoPropertyName = "NullableAgentsToolsGetResponseExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseToolType?), TypeInfoPropertyName = "NullableAgentsToolsUpdateResponseToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseMethod?), TypeInfoPropertyName = "NullableAgentsToolsUpdateResponseMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseParameterMode?), TypeInfoPropertyName = "NullableAgentsToolsUpdateResponseParameterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseErrorHandling?), TypeInfoPropertyName = "NullableAgentsToolsUpdateResponseErrorHandling2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FishAudio.AgentsToolsUpdateResponseExecutionMode?), TypeInfoPropertyName = "NullableAgentsToolsUpdateResponseExecutionMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.AgentWebhookArgumentPayload>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.AgentWebhookHeaderPayload>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.AgentWebhookMockResponsePayload>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.PublicToolHeaderInput>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.PublicDependentAgent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.PublicAgentToolSummary>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.PublicToolHeader>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::FishAudio.PublicAgentToolWarning>))]
     internal sealed partial class AgentToolsSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -185,6 +217,8 @@ namespace FishAudio
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
+            options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
+            options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<bool?, string>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::FishAudio.JsonConverters.AnyOfJsonConverter<global::System.Collections.Generic.IList<byte[]>, byte[]>());
@@ -291,65 +325,69 @@ namespace FishAudio
 
                     || typeToConvert == typeof(global::FishAudio.PublicAgentToolUpdatePayloadExecutionMode?)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseToolType)
+                    || typeToConvert == typeof(global::FishAudio.PublicToolHeaderInputKind)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseToolType?)
+                    || typeToConvert == typeof(global::FishAudio.PublicToolHeaderInputKind?)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseMethod)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseToolType)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseMethod?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseToolType?)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseParameterMode)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseMethod)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseParameterMode?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseMethod?)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseErrorHandling)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseParameterMode)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseErrorHandling?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseParameterMode?)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseExecutionMode)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseErrorHandling)
 
-                    || typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseExecutionMode?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseErrorHandling?)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseToolType)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseExecutionMode)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseToolType?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseExecutionMode?)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseMethod)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseToolType)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseMethod?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseToolType?)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseParameterMode)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseMethod)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseParameterMode?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseMethod?)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseErrorHandling)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseParameterMode)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseErrorHandling?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseParameterMode?)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseExecutionMode)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseErrorHandling)
 
-                    || typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseExecutionMode?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseErrorHandling?)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseToolType)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseExecutionMode)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseToolType?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseExecutionMode?)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseMethod)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseToolType)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseMethod?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseToolType?)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseParameterMode)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseMethod)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseParameterMode?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseMethod?)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseErrorHandling)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseParameterMode)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseErrorHandling?)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseParameterMode?)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseExecutionMode)
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseErrorHandling)
 
-                    || typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseExecutionMode?);
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseErrorHandling?)
+
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseExecutionMode)
+
+                    || typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseExecutionMode?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -496,154 +534,164 @@ namespace FishAudio
                     return new global::FishAudio.JsonConverters.PublicAgentToolUpdatePayloadExecutionModeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseToolType))
+                if (typeToConvert == typeof(global::FishAudio.PublicToolHeaderInputKind))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseToolTypeJsonConverter();
+                    return new global::FishAudio.JsonConverters.PublicToolHeaderInputKindJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseToolType?))
+                if (typeToConvert == typeof(global::FishAudio.PublicToolHeaderInputKind?))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseToolTypeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.PublicToolHeaderInputKindNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseMethod))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseToolType))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseMethodJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseToolTypeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseMethod?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseToolType?))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseMethodNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseToolTypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseParameterMode))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseMethod))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseParameterModeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseMethodJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseParameterMode?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseMethod?))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseParameterModeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseMethodNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseErrorHandling))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseParameterMode))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseErrorHandlingJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseParameterModeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseErrorHandling?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseParameterMode?))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseErrorHandlingNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseParameterModeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseExecutionMode))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseErrorHandling))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseExecutionModeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseErrorHandlingJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.CreateAgentToolsResponseExecutionMode?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseErrorHandling?))
                 {
-                    return new global::FishAudio.JsonConverters.CreateAgentToolsResponseExecutionModeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseErrorHandlingNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseToolType))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseExecutionMode))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseToolTypeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseExecutionModeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseToolType?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsCreateResponseExecutionMode?))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseToolTypeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsCreateResponseExecutionModeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseMethod))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseToolType))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseMethodJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseToolTypeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseMethod?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseToolType?))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseMethodNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseToolTypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseParameterMode))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseMethod))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseParameterModeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseMethodJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseParameterMode?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseMethod?))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseParameterModeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseMethodNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseErrorHandling))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseParameterMode))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseErrorHandlingJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseParameterModeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseErrorHandling?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseParameterMode?))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseErrorHandlingNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseParameterModeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseExecutionMode))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseErrorHandling))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseExecutionModeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseErrorHandlingJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.GetAgentToolsResponseExecutionMode?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseErrorHandling?))
                 {
-                    return new global::FishAudio.JsonConverters.GetAgentToolsResponseExecutionModeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseErrorHandlingNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseToolType))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseExecutionMode))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseToolTypeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseExecutionModeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseToolType?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsGetResponseExecutionMode?))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseToolTypeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsGetResponseExecutionModeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseMethod))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseToolType))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseMethodJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseToolTypeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseMethod?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseToolType?))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseMethodNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseToolTypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseParameterMode))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseMethod))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseParameterModeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseMethodJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseParameterMode?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseMethod?))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseParameterModeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseMethodNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseErrorHandling))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseParameterMode))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseErrorHandlingJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseParameterModeJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseErrorHandling?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseParameterMode?))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseErrorHandlingNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseParameterModeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseExecutionMode))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseErrorHandling))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseExecutionModeJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseErrorHandlingJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::FishAudio.PatchAgentToolsResponseExecutionMode?))
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseErrorHandling?))
                 {
-                    return new global::FishAudio.JsonConverters.PatchAgentToolsResponseExecutionModeNullableJsonConverter();
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseErrorHandlingNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseExecutionMode))
+                {
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseExecutionModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::FishAudio.AgentsToolsUpdateResponseExecutionMode?))
+                {
+                    return new global::FishAudio.JsonConverters.AgentsToolsUpdateResponseExecutionModeNullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }
