@@ -52,7 +52,7 @@ namespace FishAudio
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::FishAudio.GetPronunciationDictionariesVersionsResponse8> GetPronunciationDictionariesByDictionaryIdVersionsByVersionIdAsync(
+        public async global::System.Threading.Tasks.Task<global::FishAudio.GetPronunciationDictionariesVersionsResponse6> GetPronunciationDictionariesByDictionaryIdVersionsByVersionIdAsync(
             string dictionaryId,
             string versionId,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
@@ -76,7 +76,7 @@ namespace FishAudio
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetPronunciationDictionariesVersionsResponse8>> GetPronunciationDictionariesByDictionaryIdVersionsByVersionIdAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetPronunciationDictionariesVersionsResponse6>> GetPronunciationDictionariesByDictionaryIdVersionsByVersionIdAsResponseAsync(
             string dictionaryId,
             string versionId,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
@@ -335,61 +335,24 @@ namespace FishAudio
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // No permission -- see authorization schemes
-                            if ((int)__response.StatusCode == 401)
-                            {
-                                string? __content_401 = null;
-                                global::System.Exception? __exception_401 = null;
-                                global::FishAudio.GetPronunciationDictionariesVersionsResponse9? __value_401 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_401 = global::FishAudio.GetPronunciationDictionariesVersionsResponse9.FromJson(__content_401, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_401 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_401 = global::FishAudio.GetPronunciationDictionariesVersionsResponse9.FromJson(__content_401, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_401 = __ex;
-                                }
-
-
-                                throw global::FishAudio.ApiException<global::FishAudio.GetPronunciationDictionariesVersionsResponse9>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_401 ?? __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_401,
-                                    responseBody: __content_401,
-                                    responseObject: __value_401,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
                             // Request forbidden -- authorization will not help
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
                                 global::System.Exception? __exception_403 = null;
-                                global::FishAudio.GetPronunciationDictionariesVersionsResponse10? __value_403 = null;
+                                global::FishAudio.GetPronunciationDictionariesVersionsResponse7? __value_403 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_403 = global::FishAudio.GetPronunciationDictionariesVersionsResponse10.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetPronunciationDictionariesVersionsResponse7.FromJson(__content_403, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_403 = global::FishAudio.GetPronunciationDictionariesVersionsResponse10.FromJson(__content_403, JsonSerializerContext);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::FishAudio.GetPronunciationDictionariesVersionsResponse7.FromJson(__content_403, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -398,9 +361,9 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetPronunciationDictionariesVersionsResponse10>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetPronunciationDictionariesVersionsResponse7>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseObject: __value_403,
@@ -414,19 +377,19 @@ namespace FishAudio
                             {
                                 string? __content_404 = null;
                                 global::System.Exception? __exception_404 = null;
-                                global::FishAudio.GetPronunciationDictionariesVersionsResponse11? __value_404 = null;
+                                global::FishAudio.GetPronunciationDictionariesVersionsResponse8? __value_404 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = global::FishAudio.GetPronunciationDictionariesVersionsResponse11.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.GetPronunciationDictionariesVersionsResponse8.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = global::FishAudio.GetPronunciationDictionariesVersionsResponse11.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::FishAudio.GetPronunciationDictionariesVersionsResponse8.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -435,49 +398,12 @@ namespace FishAudio
                                 }
 
 
-                                throw global::FishAudio.ApiException<global::FishAudio.GetPronunciationDictionariesVersionsResponse11>.Create(
+                                throw global::FishAudio.ApiException<global::FishAudio.GetPronunciationDictionariesVersionsResponse8>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_404 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
                                     responseBody: __content_404,
                                     responseObject: __value_404,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
-                            }
-                            // The server cannot process the request due to a high load
-                            if ((int)__response.StatusCode == 503)
-                            {
-                                string? __content_503 = null;
-                                global::System.Exception? __exception_503 = null;
-                                global::FishAudio.GetPronunciationDictionariesVersionsResponse12? __value_503 = null;
-                                try
-                                {
-                                    if (__effectiveReadResponseAsString)
-                                    {
-                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_503 = global::FishAudio.GetPronunciationDictionariesVersionsResponse12.FromJson(__content_503, JsonSerializerContext);
-                                    }
-                                    else
-                                    {
-                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-
-                                        __value_503 = global::FishAudio.GetPronunciationDictionariesVersionsResponse12.FromJson(__content_503, JsonSerializerContext);
-                                    }
-                                }
-                                catch (global::System.Exception __ex)
-                                {
-                                    __exception_503 = __ex;
-                                }
-
-
-                                throw global::FishAudio.ApiException<global::FishAudio.GetPronunciationDictionariesVersionsResponse12>.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content_503 ?? __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_503,
-                                    responseBody: __content_503,
-                                    responseObject: __value_503,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -505,9 +431,9 @@ namespace FishAudio
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::FishAudio.GetPronunciationDictionariesVersionsResponse8.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::FishAudio.GetPronunciationDictionariesVersionsResponse6.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetPronunciationDictionariesVersionsResponse8>(
+                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetPronunciationDictionariesVersionsResponse6>(
                                         statusCode: __response.StatusCode,
                                         headers: global::FishAudio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -517,7 +443,7 @@ namespace FishAudio
                                 {
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -537,9 +463,9 @@ namespace FishAudio
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::FishAudio.GetPronunciationDictionariesVersionsResponse8.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::FishAudio.GetPronunciationDictionariesVersionsResponse6.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetPronunciationDictionariesVersionsResponse8>(
+                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetPronunciationDictionariesVersionsResponse6>(
                                         statusCode: __response.StatusCode,
                                         headers: global::FishAudio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -562,7 +488,7 @@ namespace FishAudio
 
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

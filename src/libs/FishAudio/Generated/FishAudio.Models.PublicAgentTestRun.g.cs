@@ -72,6 +72,13 @@ namespace FishAudio
         public string? Error { get; set; }
 
         /// <summary>
+        /// The model that judged the run and the reasoning level it judged at. Null on a `tool` test, which has no judge, on a run that ended before its judge was asked, and on `next_reply` runs from before the field existed. Simulation runs from before the judge could be chosen have a null level.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("judge")]
+        public global::FishAudio.AgentTestJudge? Judge { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("usage")]
@@ -127,6 +134,7 @@ namespace FishAudio
         public global::FishAudio.AgentTestSimulationResult? SimulationResult { get; set; }
 
         /// <summary>
+        /// The channel the run played.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("channel")]
@@ -149,6 +157,34 @@ namespace FishAudio
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("mock_gaps")]
         public global::System.Collections.Generic.IList<global::FishAudio.AgentTestMockGap>? MockGaps { get; set; }
+
+        /// <summary>
+        /// The models a `simulation` run played with. Null on a `next_reply` or `tool` run: the judge is in `judge`, and the agent's own model is the one in its configuration.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("models")]
+        public global::FishAudio.PublicAgentTestRunModels? Models { get; set; }
+
+        /// <summary>
+        /// What the agent said and the tools it ran in the tested turn of a `next_reply` run, in the entries of `simulation_result`. A `tool` or `simulation` run, and a run that has not executed (queued, failed to prepare, cancelled before it started), have null.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("next_reply_result")]
+        public global::FishAudio.AgentTestSingleStepResult? NextReplyResult { get; set; }
+
+        /// <summary>
+        /// What the agent said and the tools it ran in the tested turn of a `tool` run, in the entries of `simulation_result`. A `next_reply` or `simulation` run, and a run that has not executed, have null. A tool call's `mocked` is null: a single-step run does not report mocks.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tool_result")]
+        public global::FishAudio.AgentTestSingleStepResult? ToolResult { get; set; }
+
+        /// <summary>
+        /// The test as it was when the run started, as `GET /v1/agent/tests/{test_id}` reads a test, without `agent_ids`. Dynamic variables stay the `{{name}}` placeholders the test holds. Compare the snapshots of two runs to see what changed in the test between them. It stays after the test is deleted. null on a run from before snapshots were kept.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("test_snapshot")]
+        public global::FishAudio.PublicAgentTestSnapshot? TestSnapshot { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -177,6 +213,10 @@ namespace FishAudio
         /// Default Value: false
         /// </param>
         /// <param name="error"></param>
+        /// <param name="judge">
+        /// The model that judged the run and the reasoning level it judged at. Null on a `tool` test, which has no judge, on a run that ended before its judge was asked, and on `next_reply` runs from before the field existed. Simulation runs from before the judge could be chosen have a null level.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="usage"></param>
         /// <param name="startedAt">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
@@ -198,6 +238,7 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="channel">
+        /// The channel the run played.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="turnsUsed">
@@ -207,6 +248,22 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="mockGaps"></param>
+        /// <param name="models">
+        /// The models a `simulation` run played with. Null on a `next_reply` or `tool` run: the judge is in `judge`, and the agent's own model is the one in its configuration.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="nextReplyResult">
+        /// What the agent said and the tools it ran in the tested turn of a `next_reply` run, in the entries of `simulation_result`. A `tool` or `simulation` run, and a run that has not executed (queued, failed to prepare, cancelled before it started), have null.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="toolResult">
+        /// What the agent said and the tools it ran in the tested turn of a `tool` run, in the entries of `simulation_result`. A `next_reply` or `simulation` run, and a run that has not executed, have null. A tool call's `mocked` is null: a single-step run does not report mocks.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="testSnapshot">
+        /// The test as it was when the run started, as `GET /v1/agent/tests/{test_id}` reads a test, without `agent_ids`. Dynamic variables stay the `{{name}}` placeholders the test holds. Compare the snapshots of two runs to see what changed in the test between them. It stays after the test is deleted. null on a run from before snapshots were kept.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -221,6 +278,7 @@ namespace FishAudio
             int? repeatIndex,
             bool? needsReview,
             string? error,
+            global::FishAudio.AgentTestJudge? judge,
             global::FishAudio.PublicAgentTestRunUsage? usage,
             global::System.DateTime? startedAt,
             global::System.DateTime? finishedAt,
@@ -232,7 +290,11 @@ namespace FishAudio
             global::FishAudio.PublicAgentTestRunChannel? channel,
             int? turnsUsed,
             global::FishAudio.PublicAgentTestRunEndedBy? endedBy,
-            global::System.Collections.Generic.IList<global::FishAudio.AgentTestMockGap>? mockGaps)
+            global::System.Collections.Generic.IList<global::FishAudio.AgentTestMockGap>? mockGaps,
+            global::FishAudio.PublicAgentTestRunModels? models,
+            global::FishAudio.AgentTestSingleStepResult? nextReplyResult,
+            global::FishAudio.AgentTestSingleStepResult? toolResult,
+            global::FishAudio.PublicAgentTestSnapshot? testSnapshot)
         {
             this.RunId = runId ?? throw new global::System.ArgumentNullException(nameof(runId));
             this.TestId = testId ?? throw new global::System.ArgumentNullException(nameof(testId));
@@ -243,6 +305,7 @@ namespace FishAudio
             this.Status = status;
             this.NeedsReview = needsReview;
             this.Error = error;
+            this.Judge = judge;
             this.Usage = usage;
             this.CreatedAt = createdAt;
             this.StartedAt = startedAt;
@@ -256,6 +319,10 @@ namespace FishAudio
             this.TurnsUsed = turnsUsed;
             this.EndedBy = endedBy;
             this.MockGaps = mockGaps;
+            this.Models = models;
+            this.NextReplyResult = nextReplyResult;
+            this.ToolResult = toolResult;
+            this.TestSnapshot = testSnapshot;
         }
 
         /// <summary>

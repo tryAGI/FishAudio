@@ -42,6 +42,13 @@ namespace FishAudio
         public required global::System.DateTime PublishedAt { get; set; }
 
         /// <summary>
+        /// Whether this is the version new sessions run. Exactly one version of an agent is live, and after a rollback it is not necessarily the highest version_number.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("is_live")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required bool IsLive { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -53,6 +60,9 @@ namespace FishAudio
         /// <param name="versionNumber"></param>
         /// <param name="configHash"></param>
         /// <param name="publishedAt"></param>
+        /// <param name="isLive">
+        /// Whether this is the version new sessions run. Exactly one version of an agent is live, and after a rollback it is not necessarily the highest version_number.
+        /// </param>
         /// <param name="versionTitle">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
@@ -66,6 +76,7 @@ namespace FishAudio
             int versionNumber,
             string configHash,
             global::System.DateTime publishedAt,
+            bool isLive,
             string? versionTitle,
             string? versionDescription)
         {
@@ -74,6 +85,7 @@ namespace FishAudio
             this.VersionDescription = versionDescription;
             this.ConfigHash = configHash ?? throw new global::System.ArgumentNullException(nameof(configHash));
             this.PublishedAt = publishedAt;
+            this.IsLive = isLive;
         }
 
         /// <summary>

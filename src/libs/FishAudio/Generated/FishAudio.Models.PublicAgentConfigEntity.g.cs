@@ -23,11 +23,22 @@ namespace FishAudio
         public required string ConfigHash { get; set; }
 
         /// <summary>
-        ///
+        /// What runs the agent's voice calls. pipeline, the default, chains the agent's speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio's realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent's voice (voice.voice_id), with the agent's prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent's text conversations, its tests and the calls the realtime model does not take. It runs English sessions, so a session in another language, and a call it cannot take, runs as pipeline with the agent's text-to-speech model. Knowledge base documents are not used on realtime calls. realtime is only available to teams it has been enabled for, other teams get a 403 when they set it.<br/>
+        /// Default Value: pipeline
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("mode")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::FishAudio.JsonConverters.PublicAgentConfigEntityModeJsonConverter))]
+        public global::FishAudio.PublicAgentConfigEntityMode? Mode { get; set; }
+
+        /// <summary>
+        /// The prompt section as a read returns it: the opener's interruption choice<br/>
+        /// is always `true` or `false`. Nothing is stored for it (a stored `null` and<br/>
+        /// a row from before the field both read `true`), so a write and the config<br/>
+        /// hash are untouched.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::FishAudio.AgentPromptConfig Prompt { get; set; }
+        public required global::FishAudio.AgentPromptConfigView Prompt { get; set; }
 
         /// <summary>
         /// The voice section as the public API reads it: without the console-only<br/>
@@ -129,7 +140,12 @@ namespace FishAudio
         /// <param name="configHash">
         /// Opaque content hash of this configuration as stored. On a draft it is the config_hash the next publish gives the version, so it equals the live version's config_hash when nothing is unpublished. Pass it to Publish Agent as expected_config_hash.
         /// </param>
-        /// <param name="prompt"></param>
+        /// <param name="prompt">
+        /// The prompt section as a read returns it: the opener's interruption choice<br/>
+        /// is always `true` or `false`. Nothing is stored for it (a stored `null` and<br/>
+        /// a row from before the field both read `true`), so a write and the config<br/>
+        /// hash are untouched.
+        /// </param>
         /// <param name="voice">
         /// The voice section as the public API reads it: without the console-only<br/>
         /// sentence buffering switch, live-3 playout and live-3 self-ASR model.
@@ -151,6 +167,10 @@ namespace FishAudio
         /// </param>
         /// <param name="llm"></param>
         /// <param name="updatedAt"></param>
+        /// <param name="mode">
+        /// What runs the agent's voice calls. pipeline, the default, chains the agent's speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio's realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent's voice (voice.voice_id), with the agent's prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent's text conversations, its tests and the calls the realtime model does not take. It runs English sessions, so a session in another language, and a call it cannot take, runs as pipeline with the agent's text-to-speech model. Knowledge base documents are not used on realtime calls. realtime is only available to teams it has been enabled for, other teams get a 403 when they set it.<br/>
+        /// Default Value: pipeline
+        /// </param>
         /// <param name="variables">
         /// Defaults for `{{name}}` placeholders and what a placeholder without a value does.
         /// </param>
@@ -160,7 +180,7 @@ namespace FishAudio
         public PublicAgentConfigEntity(
             string agentId,
             string configHash,
-            global::FishAudio.AgentPromptConfig prompt,
+            global::FishAudio.AgentPromptConfigView prompt,
             global::FishAudio.PublicAgentVoiceConfig voice,
             global::FishAudio.PublicAgentAsrConfig asr,
             global::FishAudio.AgentConversationConfig conversation,
@@ -172,10 +192,12 @@ namespace FishAudio
             global::FishAudio.AgentContextConfig context,
             global::FishAudio.AgentLLMConfigRedacted llm,
             global::System.DateTime updatedAt,
+            global::FishAudio.PublicAgentConfigEntityMode? mode,
             global::FishAudio.AgentVariablesConfig? variables)
         {
             this.AgentId = agentId ?? throw new global::System.ArgumentNullException(nameof(agentId));
             this.ConfigHash = configHash ?? throw new global::System.ArgumentNullException(nameof(configHash));
+            this.Mode = mode;
             this.Prompt = prompt ?? throw new global::System.ArgumentNullException(nameof(prompt));
             this.Voice = voice ?? throw new global::System.ArgumentNullException(nameof(voice));
             this.Asr = asr ?? throw new global::System.ArgumentNullException(nameof(asr));

@@ -15,7 +15,7 @@ namespace FishAudio
         public global::FishAudio.PublicAgentLLMPatchModel? Model { get; set; }
 
         /// <summary>
-        /// Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model.<br/>
+        /// Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model. It has no fallback by default: if it keeps failing, the call ends. To have other models answer, set `fallback` to mode `manual` with `models`.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("custom")]
@@ -41,7 +41,7 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="custom">
-        /// Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model.<br/>
+        /// Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model. It has no fallback by default: if it keeps failing, the call ends. To have other models answer, set `fallback` to mode `manual` with `models`.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="fallback">

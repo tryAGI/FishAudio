@@ -9,6 +9,13 @@ namespace FishAudio
     public sealed partial class PublicAgentConfigPatchPayload
     {
         /// <summary>
+        /// What runs the agent's voice calls. pipeline, the default, chains the agent's speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio's realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent's voice (voice.voice_id), with the agent's prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent's text conversations, its tests and the calls the realtime model does not take. It runs English sessions, so a session in another language, and a call it cannot take, runs as pipeline with the agent's text-to-speech model. Knowledge base documents are not used on realtime calls. realtime is only available to teams it has been enabled for, other teams get a 403 when they set it.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("mode")]
+        public global::FishAudio.PublicAgentConfigPatchPayloadMode? Mode { get; set; }
+
+        /// <summary>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt")]
@@ -90,6 +97,10 @@ namespace FishAudio
         /// <summary>
         /// Initializes a new instance of the <see cref="PublicAgentConfigPatchPayload" /> class.
         /// </summary>
+        /// <param name="mode">
+        /// What runs the agent's voice calls. pipeline, the default, chains the agent's speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio's realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent's voice (voice.voice_id), with the agent's prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent's text conversations, its tests and the calls the realtime model does not take. It runs English sessions, so a session in another language, and a call it cannot take, runs as pipeline with the agent's text-to-speech model. Knowledge base documents are not used on realtime calls. realtime is only available to teams it has been enabled for, other teams get a 403 when they set it.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="prompt">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
@@ -131,6 +142,7 @@ namespace FishAudio
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PublicAgentConfigPatchPayload(
+            global::FishAudio.PublicAgentConfigPatchPayloadMode? mode,
             global::FishAudio.PublicAgentPromptPatch? prompt,
             global::FishAudio.PublicAgentVoicePatch? voice,
             global::FishAudio.PublicAgentAsrPatch? asr,
@@ -144,6 +156,7 @@ namespace FishAudio
             global::FishAudio.PublicAgentLLMPatch? llm,
             global::FishAudio.PublicAgentVariablesPatch? variables)
         {
+            this.Mode = mode;
             this.Prompt = prompt;
             this.Voice = voice;
             this.Asr = asr;

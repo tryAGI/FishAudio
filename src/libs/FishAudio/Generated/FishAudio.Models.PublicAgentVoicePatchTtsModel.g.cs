@@ -16,6 +16,10 @@ namespace FishAudio
         ///
         /// </summary>
         S21Pro,
+        /// <summary>
+        ///
+        /// </summary>
+        S3Pro,
     }
 
     /// <summary>
@@ -32,6 +36,7 @@ namespace FishAudio
             {
                 PublicAgentVoicePatchTtsModel.Drama3 => "drama-3",
                 PublicAgentVoicePatchTtsModel.S21Pro => "s2.1-pro",
+                PublicAgentVoicePatchTtsModel.S3Pro => "s3-pro",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -44,6 +49,7 @@ namespace FishAudio
             {
                 "drama-3" => PublicAgentVoicePatchTtsModel.Drama3,
                 "s2.1-pro" => PublicAgentVoicePatchTtsModel.S21Pro,
+                "s3-pro" => PublicAgentVoicePatchTtsModel.S3Pro,
                 _ => null,
             };
         }

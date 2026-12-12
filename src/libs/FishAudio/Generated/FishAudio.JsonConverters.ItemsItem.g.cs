@@ -17,33 +17,33 @@ namespace FishAudio.JsonConverters
 
 
             var readerCopy = reader;
-            var discriminatorTypeInfo = typeInfoResolver.GetTypeInfo(typeof(global::FishAudio.GetAgentSessionsResponseItemDiscriminator), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::FishAudio.GetAgentSessionsResponseItemDiscriminator> ??
-                            throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::FishAudio.GetAgentSessionsResponseItemDiscriminator)}");
+            var discriminatorTypeInfo = typeInfoResolver.GetTypeInfo(typeof(global::FishAudio.AgentsSessionsGetResponseItemDiscriminator), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::FishAudio.AgentsSessionsGetResponseItemDiscriminator> ??
+                            throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::FishAudio.AgentsSessionsGetResponseItemDiscriminator)}");
             var discriminator = global::System.Text.Json.JsonSerializer.Deserialize(ref readerCopy, discriminatorTypeInfo);
 
             global::FishAudio.AgentSessionMessageItem? message = default;
-            if (discriminator?.Type == global::FishAudio.GetAgentSessionsResponseItemDiscriminatorType.Message)
+            if (discriminator?.Type == global::FishAudio.AgentsSessionsGetResponseItemDiscriminatorType.Message)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::FishAudio.AgentSessionMessageItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::FishAudio.AgentSessionMessageItem> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::FishAudio.AgentSessionMessageItem)}");
                 message = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::FishAudio.AgentSessionToolCallItem? toolCall = default;
-            if (discriminator?.Type == global::FishAudio.GetAgentSessionsResponseItemDiscriminatorType.ToolCall)
+            if (discriminator?.Type == global::FishAudio.AgentsSessionsGetResponseItemDiscriminatorType.ToolCall)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::FishAudio.AgentSessionToolCallItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::FishAudio.AgentSessionToolCallItem> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::FishAudio.AgentSessionToolCallItem)}");
                 toolCall = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::FishAudio.AgentSessionTransferItem? transfer = default;
-            if (discriminator?.Type == global::FishAudio.GetAgentSessionsResponseItemDiscriminatorType.Transfer)
+            if (discriminator?.Type == global::FishAudio.AgentsSessionsGetResponseItemDiscriminatorType.Transfer)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::FishAudio.AgentSessionTransferItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::FishAudio.AgentSessionTransferItem> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::FishAudio.AgentSessionTransferItem)}");
                 transfer = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::FishAudio.AgentSessionToolResultItem? toolResult = default;
-            if (discriminator?.Type == global::FishAudio.GetAgentSessionsResponseItemDiscriminatorType.ToolResult)
+            if (discriminator?.Type == global::FishAudio.AgentsSessionsGetResponseItemDiscriminatorType.ToolResult)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::FishAudio.AgentSessionToolResultItem), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::FishAudio.AgentSessionToolResultItem> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::FishAudio.AgentSessionToolResultItem)}");

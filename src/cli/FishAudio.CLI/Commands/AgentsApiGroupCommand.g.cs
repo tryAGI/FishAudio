@@ -11,17 +11,22 @@ internal static partial class AgentsApiGroupCommand
     public static Command Create()
     {
         var command = new Command(@"agents", @"Agents endpoint commands.");
-                         command.Subcommands.Add(AgentsCreateAgentAgentsCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsCreateAgentAgentsByAgentIdPublishCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsDeleteAgentAgentsByAgentIdCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsEditAgentAgentsByAgentIdCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsEditAgentAgentsByAgentIdConfigCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsGetAgentAgentsCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsGetAgentAgentsByAgentIdCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsGetAgentAgentsByAgentIdConfigCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsGetAgentAgentsByAgentIdVersionsCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsGetAgentAgentsByAgentIdVersionsByVersionNumberCommandApiCommand.Create());
-                         command.Subcommands.Add(AgentsGetAgentAgentsByAgentIdWidgetCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsCloneCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsConfigGetCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsConfigUpdateCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsCreateCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsDeleteCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsDeploymentsListCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsGetCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsGetWidgetCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsListCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsPublishCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsTestCustomLlmCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsUpdateCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsVersionsGetCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsVersionsListCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsVersionsRollbackCommandApiCommand.Create());
+                         command.Subcommands.Add(AgentsAgentsVersionsUpdateCommandApiCommand.Create());
         CustomizeCommand(ref command);
         return command;
     }
