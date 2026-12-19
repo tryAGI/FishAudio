@@ -4,7 +4,7 @@
 namespace FishAudio
 {
     /// <summary>
-    /// Request-level failure raised before or instead of synthesis — an invalid `start` request, a missing voice reference, or a concurrency refusal. The socket closes afterwards.
+    /// Request-level failure that ends the session. After a `start` request that fails validation, a missing or unusable voice reference, or another error in what you sent, the session ends but the socket stays open; send another `start`. A concurrency refusal closes the socket, and a server-side failure can close it too.
     /// </summary>
     public sealed partial class TTSLiveErrorEvent
     {

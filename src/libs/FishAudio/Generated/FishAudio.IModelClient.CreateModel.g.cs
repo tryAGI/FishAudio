@@ -13,7 +13,7 @@ namespace FishAudio
         /// <exception cref="global::FishAudio.ApiException"></exception>
         global::System.Threading.Tasks.Task<global::FishAudio.CreateModelResponse> CreateModelAsync(
 
-            global::FishAudio.CreateModelRequest3 request,
+            global::FishAudio.CreateModelRequest request,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -25,7 +25,7 @@ namespace FishAudio
         /// <exception cref="global::FishAudio.ApiException"></exception>
         global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.CreateModelResponse>> CreateModelAsResponseAsync(
 
-            global::FishAudio.CreateModelRequest3 request,
+            global::FishAudio.CreateModelRequest request,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -75,8 +75,8 @@ namespace FishAudio
         /// Default Value: true
         /// </param>
         /// <param name="generateSample">
-        /// Generate default text<br/>
-        /// Default Value: false
+        /// Verified Voice Design uploads reuse the first preview unless false. Other uploads generate a new sample only when true.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -84,7 +84,7 @@ namespace FishAudio
         global::System.Threading.Tasks.Task<global::FishAudio.CreateModelResponse> CreateModelAsync(
             string title,
             global::FishAudio.AnyOf<global::System.Collections.Generic.IList<byte[]>, byte[]> voices,
-            global::FishAudio.CreateModelRequestVisibility3? visibility = default,
+            global::FishAudio.CreateModelRequestVisibility? visibility = default,
             string type = "tts",
             string? description = default,
             byte[]? coverImage = default,

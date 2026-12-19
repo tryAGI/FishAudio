@@ -16,7 +16,7 @@ namespace FishAudio
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// Replaces the attached knowledge sources wholesale. Every id must be an existing knowledge source visible to the agent, else 422.<br/>
+        /// Replaces the attached knowledge sources wholesale. Every id must be an existing knowledge source visible to the agent, else 422: a workspace knowledge source, or this agent's own private one. Another agent's private knowledge source is refused. Leaving a private id out only unmounts it from the draft; it is not deleted. To delete it, use `DELETE /v1/agent/knowledge-sources/{source_id}`. The read-only knowledge_sources field returned by GET is not accepted here: remove it before sending a GET knowledge_base back.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("knowledge_source_ids")]
@@ -36,7 +36,7 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="knowledgeSourceIds">
-        /// Replaces the attached knowledge sources wholesale. Every id must be an existing knowledge source visible to the agent, else 422.<br/>
+        /// Replaces the attached knowledge sources wholesale. Every id must be an existing knowledge source visible to the agent, else 422: a workspace knowledge source, or this agent's own private one. Another agent's private knowledge source is refused. Leaving a private id out only unmounts it from the draft; it is not deleted. To delete it, use `DELETE /v1/agent/knowledge-sources/{source_id}`. The read-only knowledge_sources field returned by GET is not accepted here: remove it before sending a GET knowledge_base back.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
 #if NET7_0_OR_GREATER

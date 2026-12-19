@@ -23,11 +23,19 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        AnthropicClaudeHaiku55,
+        /// <summary>
+        ///
+        /// </summary>
         AnthropicClaudeOpus55,
         /// <summary>
         ///
         /// </summary>
         AnthropicClaudeSonnet46,
+        /// <summary>
+        ///
+        /// </summary>
+        AnthropicClaudeSonnet55,
         /// <summary>
         ///
         /// </summary>
@@ -59,6 +67,22 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        GoogleGemini4Hydrogen,
+        /// <summary>
+        ///
+        /// </summary>
+        GoogleGemini4HydrogenPriority,
+        /// <summary>
+        ///
+        /// </summary>
+        GoogleGemini4Neon,
+        /// <summary>
+        ///
+        /// </summary>
+        GoogleGemini4NeonPriority,
+        /// <summary>
+        ///
+        /// </summary>
         GoogleGemma426bA4bIt,
         /// <summary>
         ///
@@ -67,7 +91,15 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        OpenaiGpt41Fast,
+        /// <summary>
+        ///
+        /// </summary>
         OpenaiGpt4o,
+        /// <summary>
+        ///
+        /// </summary>
+        OpenaiGpt4oFast,
         /// <summary>
         ///
         /// </summary>
@@ -115,7 +147,11 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
-        ZAiGlm53Flash,
+        OpenaiGpt62Sol,
+        /// <summary>
+        ///
+        /// </summary>
+        OpenaiGpt62SolFast,
     }
 
     /// <summary>
@@ -133,8 +169,10 @@ namespace FishAudio
                 AgentLLMConfigRedactedModel.AnthropicClaudeFable51 => "anthropic/claude-fable-5.1",
                 AgentLLMConfigRedactedModel.AnthropicClaudeFable52 => "anthropic/claude-fable-5.2",
                 AgentLLMConfigRedactedModel.AnthropicClaudeHaiku45 => "anthropic/claude-haiku-4.5",
+                AgentLLMConfigRedactedModel.AnthropicClaudeHaiku55 => "anthropic/claude-haiku-5.5",
                 AgentLLMConfigRedactedModel.AnthropicClaudeOpus55 => "anthropic/claude-opus-5.5",
                 AgentLLMConfigRedactedModel.AnthropicClaudeSonnet46 => "anthropic/claude-sonnet-4.6",
+                AgentLLMConfigRedactedModel.AnthropicClaudeSonnet55 => "anthropic/claude-sonnet-5.5",
                 AgentLLMConfigRedactedModel.GoogleGemini25Flash => "google/gemini-2.5-flash",
                 AgentLLMConfigRedactedModel.GoogleGemini35FlashLite => "google/gemini-3.5-flash-lite",
                 AgentLLMConfigRedactedModel.GoogleGemini35FlashLitePriority => "google/gemini-3.5-flash-lite-priority",
@@ -142,9 +180,15 @@ namespace FishAudio
                 AgentLLMConfigRedactedModel.GoogleGemini36FlashPriority => "google/gemini-3.6-flash-priority",
                 AgentLLMConfigRedactedModel.GoogleGemini38Flash => "google/gemini-3.8-flash",
                 AgentLLMConfigRedactedModel.GoogleGemini38FlashPriority => "google/gemini-3.8-flash-priority",
+                AgentLLMConfigRedactedModel.GoogleGemini4Hydrogen => "google/gemini-4-hydrogen",
+                AgentLLMConfigRedactedModel.GoogleGemini4HydrogenPriority => "google/gemini-4-hydrogen-priority",
+                AgentLLMConfigRedactedModel.GoogleGemini4Neon => "google/gemini-4-neon",
+                AgentLLMConfigRedactedModel.GoogleGemini4NeonPriority => "google/gemini-4-neon-priority",
                 AgentLLMConfigRedactedModel.GoogleGemma426bA4bIt => "google/gemma-4-26b-a4b-it",
                 AgentLLMConfigRedactedModel.OpenaiGpt41 => "openai/gpt-4.1",
+                AgentLLMConfigRedactedModel.OpenaiGpt41Fast => "openai/gpt-4.1-fast",
                 AgentLLMConfigRedactedModel.OpenaiGpt4o => "openai/gpt-4o",
+                AgentLLMConfigRedactedModel.OpenaiGpt4oFast => "openai/gpt-4o-fast",
                 AgentLLMConfigRedactedModel.OpenaiGpt5 => "openai/gpt-5",
                 AgentLLMConfigRedactedModel.OpenaiGpt56Luna => "openai/gpt-5.6-luna",
                 AgentLLMConfigRedactedModel.OpenaiGpt56LunaFast => "openai/gpt-5.6-luna-fast",
@@ -156,7 +200,8 @@ namespace FishAudio
                 AgentLLMConfigRedactedModel.OpenaiGpt61SolFast => "openai/gpt-6.1-sol-fast",
                 AgentLLMConfigRedactedModel.OpenaiGpt61Terra => "openai/gpt-6.1-terra",
                 AgentLLMConfigRedactedModel.OpenaiGpt61TerraFast => "openai/gpt-6.1-terra-fast",
-                AgentLLMConfigRedactedModel.ZAiGlm53Flash => "z-ai/glm-5.3-flash",
+                AgentLLMConfigRedactedModel.OpenaiGpt62Sol => "openai/gpt-6.2-sol",
+                AgentLLMConfigRedactedModel.OpenaiGpt62SolFast => "openai/gpt-6.2-sol-fast",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -170,8 +215,10 @@ namespace FishAudio
                 "anthropic/claude-fable-5.1" => AgentLLMConfigRedactedModel.AnthropicClaudeFable51,
                 "anthropic/claude-fable-5.2" => AgentLLMConfigRedactedModel.AnthropicClaudeFable52,
                 "anthropic/claude-haiku-4.5" => AgentLLMConfigRedactedModel.AnthropicClaudeHaiku45,
+                "anthropic/claude-haiku-5.5" => AgentLLMConfigRedactedModel.AnthropicClaudeHaiku55,
                 "anthropic/claude-opus-5.5" => AgentLLMConfigRedactedModel.AnthropicClaudeOpus55,
                 "anthropic/claude-sonnet-4.6" => AgentLLMConfigRedactedModel.AnthropicClaudeSonnet46,
+                "anthropic/claude-sonnet-5.5" => AgentLLMConfigRedactedModel.AnthropicClaudeSonnet55,
                 "google/gemini-2.5-flash" => AgentLLMConfigRedactedModel.GoogleGemini25Flash,
                 "google/gemini-3.5-flash-lite" => AgentLLMConfigRedactedModel.GoogleGemini35FlashLite,
                 "google/gemini-3.5-flash-lite-priority" => AgentLLMConfigRedactedModel.GoogleGemini35FlashLitePriority,
@@ -179,9 +226,15 @@ namespace FishAudio
                 "google/gemini-3.6-flash-priority" => AgentLLMConfigRedactedModel.GoogleGemini36FlashPriority,
                 "google/gemini-3.8-flash" => AgentLLMConfigRedactedModel.GoogleGemini38Flash,
                 "google/gemini-3.8-flash-priority" => AgentLLMConfigRedactedModel.GoogleGemini38FlashPriority,
+                "google/gemini-4-hydrogen" => AgentLLMConfigRedactedModel.GoogleGemini4Hydrogen,
+                "google/gemini-4-hydrogen-priority" => AgentLLMConfigRedactedModel.GoogleGemini4HydrogenPriority,
+                "google/gemini-4-neon" => AgentLLMConfigRedactedModel.GoogleGemini4Neon,
+                "google/gemini-4-neon-priority" => AgentLLMConfigRedactedModel.GoogleGemini4NeonPriority,
                 "google/gemma-4-26b-a4b-it" => AgentLLMConfigRedactedModel.GoogleGemma426bA4bIt,
                 "openai/gpt-4.1" => AgentLLMConfigRedactedModel.OpenaiGpt41,
+                "openai/gpt-4.1-fast" => AgentLLMConfigRedactedModel.OpenaiGpt41Fast,
                 "openai/gpt-4o" => AgentLLMConfigRedactedModel.OpenaiGpt4o,
+                "openai/gpt-4o-fast" => AgentLLMConfigRedactedModel.OpenaiGpt4oFast,
                 "openai/gpt-5" => AgentLLMConfigRedactedModel.OpenaiGpt5,
                 "openai/gpt-5.6-luna" => AgentLLMConfigRedactedModel.OpenaiGpt56Luna,
                 "openai/gpt-5.6-luna-fast" => AgentLLMConfigRedactedModel.OpenaiGpt56LunaFast,
@@ -193,7 +246,8 @@ namespace FishAudio
                 "openai/gpt-6.1-sol-fast" => AgentLLMConfigRedactedModel.OpenaiGpt61SolFast,
                 "openai/gpt-6.1-terra" => AgentLLMConfigRedactedModel.OpenaiGpt61Terra,
                 "openai/gpt-6.1-terra-fast" => AgentLLMConfigRedactedModel.OpenaiGpt61TerraFast,
-                "z-ai/glm-5.3-flash" => AgentLLMConfigRedactedModel.ZAiGlm53Flash,
+                "openai/gpt-6.2-sol" => AgentLLMConfigRedactedModel.OpenaiGpt62Sol,
+                "openai/gpt-6.2-sol-fast" => AgentLLMConfigRedactedModel.OpenaiGpt62SolFast,
                 _ => null,
             };
         }

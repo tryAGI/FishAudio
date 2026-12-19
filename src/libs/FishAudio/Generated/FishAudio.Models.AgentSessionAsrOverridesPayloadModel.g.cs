@@ -28,6 +28,10 @@ namespace FishAudio
         ///
         /// </summary>
         FishAudio_transcribeStream1Dev,
+        /// <summary>
+        ///
+        /// </summary>
+        FishAudio_transcribeStream2,
     }
 
     /// <summary>
@@ -47,6 +51,7 @@ namespace FishAudio
                 AgentSessionAsrOverridesPayloadModel.Elevenlabs_scribeV2Realtime => "elevenlabs:scribe_v2_realtime",
                 AgentSessionAsrOverridesPayloadModel.FishAudio_transcribeStream1 => "fish_audio:transcribe-stream-1",
                 AgentSessionAsrOverridesPayloadModel.FishAudio_transcribeStream1Dev => "fish_audio:transcribe-stream-1-dev",
+                AgentSessionAsrOverridesPayloadModel.FishAudio_transcribeStream2 => "fish_audio:transcribe-stream-2",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -62,6 +67,7 @@ namespace FishAudio
                 "elevenlabs:scribe_v2_realtime" => AgentSessionAsrOverridesPayloadModel.Elevenlabs_scribeV2Realtime,
                 "fish_audio:transcribe-stream-1" => AgentSessionAsrOverridesPayloadModel.FishAudio_transcribeStream1,
                 "fish_audio:transcribe-stream-1-dev" => AgentSessionAsrOverridesPayloadModel.FishAudio_transcribeStream1Dev,
+                "fish_audio:transcribe-stream-2" => AgentSessionAsrOverridesPayloadModel.FishAudio_transcribeStream2,
                 _ => null,
             };
         }
