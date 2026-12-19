@@ -11,37 +11,22 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("text")]
+        [global::System.Text.Json.Serialization.JsonPropertyName("status")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string Text { get; set; }
-
-        /// <summary>
-        /// Duration of the audio in seconds
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("duration")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required double Duration { get; set; }
+        public required int Status { get; set; }
 
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("segments")]
+        [global::System.Text.Json.Serialization.JsonPropertyName("message")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::FishAudio.ASRSegment> Segments { get; set; }
+        public required string Message { get; set; }
 
         /// <summary>
-        /// Detected language as an ISO 639-1 code (e.g. `en`, `ja`). Omitted if no language is detected.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("language_code")]
-        public string? LanguageCode { get; set; }
-
-        /// <summary>
-        /// Detected language name (e.g. `English`). For display only; use `language_code` in code.<br/>
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("language")]
-        public string? Language { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("reason")]
+        public string? Reason { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -52,34 +37,22 @@ namespace FishAudio
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateAsrResponse" /> class.
         /// </summary>
-        /// <param name="text"></param>
-        /// <param name="duration">
-        /// Duration of the audio in seconds
-        /// </param>
-        /// <param name="segments"></param>
-        /// <param name="languageCode">
-        /// Detected language as an ISO 639-1 code (e.g. `en`, `ja`). Omitted if no language is detected.<br/>
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </param>
-        /// <param name="language">
-        /// Detected language name (e.g. `English`). For display only; use `language_code` in code.<br/>
+        /// <param name="status"></param>
+        /// <param name="message"></param>
+        /// <param name="reason">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public CreateAsrResponse(
-            string text,
-            double duration,
-            global::System.Collections.Generic.IList<global::FishAudio.ASRSegment> segments,
-            string? languageCode,
-            string? language)
+            int status,
+            string message,
+            string? reason)
         {
-            this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));
-            this.Duration = duration;
-            this.Segments = segments ?? throw new global::System.ArgumentNullException(nameof(segments));
-            this.LanguageCode = languageCode;
-            this.Language = language;
+            this.Status = status;
+            this.Message = message ?? throw new global::System.ArgumentNullException(nameof(message));
+            this.Reason = reason;
         }
 
         /// <summary>

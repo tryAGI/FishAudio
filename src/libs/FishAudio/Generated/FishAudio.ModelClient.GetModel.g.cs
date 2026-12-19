@@ -37,6 +37,7 @@ namespace FishAudio
             ref global::FishAudio.AnyOf<global::System.Collections.Generic.IList<string>, string>? titleLanguage,
             ref global::FishAudio.GetModelVisibility? visibility,
             ref bool? licensed,
+            ref global::FishAudio.AnyOf<global::System.Collections.Generic.IList<global::FishAudio.GetModelSourceItem>, global::FishAudio.GetModelSource2?>? source,
             ref global::FishAudio.GetModelSortBy? sortBy);
         partial void PrepareGetModelRequest(
             global::System.Net.Http.HttpClient httpClient,
@@ -51,6 +52,7 @@ namespace FishAudio
             global::FishAudio.AnyOf<global::System.Collections.Generic.IList<string>, string>? titleLanguage,
             global::FishAudio.GetModelVisibility? visibility,
             bool? licensed,
+            global::FishAudio.AnyOf<global::System.Collections.Generic.IList<global::FishAudio.GetModelSourceItem>, global::FishAudio.GetModelSource2?>? source,
             global::FishAudio.GetModelSortBy? sortBy);
         partial void ProcessGetModelResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -94,13 +96,16 @@ namespace FishAudio
         /// <param name="licensed">
         /// Default Value: false
         /// </param>
+        /// <param name="source">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="sortBy">
         /// Default Value: score
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::FishAudio.GetModelResponse> GetModelAsync(
+        public async global::System.Threading.Tasks.Task<global::FishAudio.GetModelResponse4> GetModelAsync(
             int? pageSize = default,
             int? pageNumber = default,
             string? title = default,
@@ -111,6 +116,7 @@ namespace FishAudio
             global::FishAudio.AnyOf<global::System.Collections.Generic.IList<string>, string>? titleLanguage = default,
             global::FishAudio.GetModelVisibility? visibility = default,
             bool? licensed = default,
+            global::FishAudio.AnyOf<global::System.Collections.Generic.IList<global::FishAudio.GetModelSourceItem>, global::FishAudio.GetModelSource2?>? source = default,
             global::FishAudio.GetModelSortBy? sortBy = default,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -126,6 +132,7 @@ namespace FishAudio
                 titleLanguage: titleLanguage,
                 visibility: visibility,
                 licensed: licensed,
+                source: source,
                 sortBy: sortBy,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -166,13 +173,16 @@ namespace FishAudio
         /// <param name="licensed">
         /// Default Value: false
         /// </param>
+        /// <param name="source">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="sortBy">
         /// Default Value: score
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::FishAudio.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetModelResponse>> GetModelAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetModelResponse4>> GetModelAsResponseAsync(
             int? pageSize = default,
             int? pageNumber = default,
             string? title = default,
@@ -183,6 +193,7 @@ namespace FishAudio
             global::FishAudio.AnyOf<global::System.Collections.Generic.IList<string>, string>? titleLanguage = default,
             global::FishAudio.GetModelVisibility? visibility = default,
             bool? licensed = default,
+            global::FishAudio.AnyOf<global::System.Collections.Generic.IList<global::FishAudio.GetModelSourceItem>, global::FishAudio.GetModelSource2?>? source = default,
             global::FishAudio.GetModelSortBy? sortBy = default,
             global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -201,6 +212,7 @@ namespace FishAudio
                 titleLanguage: ref titleLanguage,
                 visibility: ref visibility,
                 licensed: ref licensed,
+                source: ref source,
                 sortBy: ref sortBy);
 
 
@@ -249,6 +261,10 @@ namespace FishAudio
                 validate: false), delimiter: ",", explode: true)
                                 .AddOptionalParameter("visibility", visibility?.ToValueString())
                                 .AddOptionalParameter("licensed", licensed?.ToString().ToLowerInvariant())
+                                .AddOptionalParameter("source", source?.Match(
+                static x => (global::System.Collections.Generic.IEnumerable<string?>)global::System.Linq.Enumerable.Select(x, static item => item.ToValueString()),
+                static x => (global::System.Collections.Generic.IEnumerable<string?>)new string?[] { x?.ToValueString() },
+                validate: false), delimiter: ",", explode: true)
                                 .AddOptionalParameter("sort_by", sortBy?.ToValueString())
                                 ;
                             var __path = __pathBuilder.ToString();
@@ -301,6 +317,7 @@ namespace FishAudio
                     titleLanguage: titleLanguage,
                     visibility: visibility,
                     licensed: licensed,
+                    source: source,
                     sortBy: sortBy);
 
                 return __httpRequest;
@@ -502,9 +519,9 @@ namespace FishAudio
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::FishAudio.GetModelResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::FishAudio.GetModelResponse4.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetModelResponse>(
+                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetModelResponse4>(
                                         statusCode: __response.StatusCode,
                                         headers: global::FishAudio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -514,7 +531,7 @@ namespace FishAudio
                                 {
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -534,9 +551,9 @@ namespace FishAudio
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::FishAudio.GetModelResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::FishAudio.GetModelResponse4.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetModelResponse>(
+                                    return new global::FishAudio.AutoSDKHttpResponse<global::FishAudio.GetModelResponse4>(
                                         statusCode: __response.StatusCode,
                                         headers: global::FishAudio.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -559,7 +576,7 @@ namespace FishAudio
 
                                     throw global::FishAudio.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

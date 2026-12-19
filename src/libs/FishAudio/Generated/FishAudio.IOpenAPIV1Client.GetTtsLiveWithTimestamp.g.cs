@@ -16,7 +16,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -40,9 +40,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -57,7 +61,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -92,7 +96,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
@@ -148,7 +152,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -172,9 +176,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -189,7 +197,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -224,7 +232,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
@@ -280,7 +288,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -304,9 +312,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -321,7 +333,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <returns>The response metadata and an unbuffered body stream. The caller must dispose Body to release the HTTP response.</returns>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -357,7 +369,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
@@ -413,7 +425,7 @@ namespace FishAudio
         /// ## Handshake<br/>
         /// Send the same headers as any other API call:<br/>
         /// - `Authorization: Bearer &lt;your-api-key&gt;`<br/>
-        /// - `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.<br/>
+        /// - `model: &lt;model&gt;` — optional, defaults to `s3-pro`.<br/>
         /// ## Framing<br/>
         /// Every frame in both directions is a MessagePack-encoded **binary** frame<br/>
         /// holding a map with an `event` key. Text frames are ignored by the server and<br/>
@@ -437,9 +449,13 @@ namespace FishAudio
         ///   payload in arrival order to reconstruct the full audio. Note that `audio`<br/>
         ///   here is raw MessagePack `bin`, not the base64 string used by the SSE<br/>
         ///   endpoint.<br/>
-        /// - `finish` — terminal event, with `reason` of `stop` or `error`.<br/>
-        /// - `error` — a request-level failure such as an invalid `start` request or a<br/>
-        ///   concurrency refusal; the socket closes afterwards.<br/>
+        /// - `finish` — ends the session, with `reason` of `stop` or `error`. The<br/>
+        ///   socket stays open; send another `start` to run a new session on it.<br/>
+        /// - `error` — a request-level failure that ends the session. After a `start`<br/>
+        ///   request that fails validation, a missing or unusable voice reference, or<br/>
+        ///   another error in what you sent, the session ends but the socket stays<br/>
+        ///   open; send another `start`. A concurrency refusal closes the socket, and<br/>
+        ///   a server-side failure can close it too.<br/>
         /// ## Reading the alignment<br/>
         /// `alignment` is a **cumulative snapshot** for its `chunk_seq`, not a delta:<br/>
         /// when it is non-null, replace the alignment you stored for that chunk rather<br/>
@@ -454,7 +470,7 @@ namespace FishAudio
         /// `chunk_seq` to attribute audio bytes — only alignment.
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -489,7 +505,7 @@ namespace FishAudio
         ///         "wss://api.fish.audio/v1/tts/live/with-timestamp",<br/>
         ///         additional_headers={<br/>
         ///             "Authorization": "Bearer &lt;token&gt;",<br/>
-        ///             "model": "s2.1-pro-free",<br/>
+        ///             "model": "s3-pro",<br/>
         ///         },<br/>
         ///         max_size=None,<br/>
         ///     ) as socket:<br/>
