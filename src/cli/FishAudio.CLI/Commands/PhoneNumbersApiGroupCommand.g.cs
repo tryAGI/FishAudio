@@ -11,12 +11,17 @@ internal static partial class PhoneNumbersApiGroupCommand
     public static Command Create()
     {
         var command = new Command(@"phone-numbers", @"Phone Numbers endpoint commands.");
-                         command.Subcommands.Add(PhoneNumbersCreateAgentPhoneNumbersCommandApiCommand.Create());
-                         command.Subcommands.Add(PhoneNumbersDeleteAgentPhoneNumbersByPhoneNumberIdCommandApiCommand.Create());
-                         command.Subcommands.Add(PhoneNumbersEditAgentPhoneNumbersByPhoneNumberIdCommandApiCommand.Create());
-                         command.Subcommands.Add(PhoneNumbersGetAgentAvailablePhoneNumbersCommandApiCommand.Create());
-                         command.Subcommands.Add(PhoneNumbersGetAgentPhoneNumbersCommandApiCommand.Create());
-                         command.Subcommands.Add(PhoneNumbersGetAgentPhoneNumbersByPhoneNumberIdCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsPhoneNumbersAvailableListCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsPhoneNumbersCreateCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsPhoneNumbersDeleteCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsPhoneNumbersGetCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsPhoneNumbersListCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsPhoneNumbersUpdateCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsPhoneNumbersUpdateSipConfigCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsWhatsappAccountsCreateCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsWhatsappAccountsDeleteCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsWhatsappAccountsGetCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneNumbersAgentsWhatsappAccountsListCommandApiCommand.Create());
         CustomizeCommand(ref command);
         return command;
     }
