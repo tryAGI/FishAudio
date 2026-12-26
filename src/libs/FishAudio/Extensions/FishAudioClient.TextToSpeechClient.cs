@@ -33,7 +33,7 @@ public sealed partial class FishAudioClient : ITextToSpeechClient
 
         var resolved = ResolveTextToSpeechOptions(options);
         var request = CreateTtsRequest(text, options, resolved);
-        using var httpRequest = CreateTtsHttpRequest(request, resolved);
+        using var httpRequest = CreateTtsHttpRequest(request, resolved.ModelId);
         using var response = await HttpClient.SendAsync(
             httpRequest,
             HttpCompletionOption.ResponseContentRead,
@@ -225,7 +225,7 @@ public sealed partial class FishAudioClient : ITextToSpeechClient
 
     private HttpRequestMessage CreateTtsHttpRequest(
         TTSRequest request,
-        ResolvedFishAudioTextToSpeechOptions resolved)
+        string modelId)
     {
         var baseUri = HttpClient.BaseAddress ?? new Uri(DefaultBaseUrl);
         var httpRequest = new HttpRequestMessage(HttpMethod.Post, new Uri(baseUri, "/v1/tts"))
@@ -236,7 +236,7 @@ public sealed partial class FishAudioClient : ITextToSpeechClient
                 "application/json"),
         };
 
-        httpRequest.Headers.TryAddWithoutValidation("model", resolved.ModelId);
+        httpRequest.Headers.TryAddWithoutValidation("model", modelId);
         httpRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", ResolveBearerApiKey());
         AutoSDKRequestOptionsSupport.ApplyHeaders(
             request: httpRequest,
