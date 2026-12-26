@@ -11,6 +11,10 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        Cancelled,
+        /// <summary>
+        ///
+        /// </summary>
         Error,
         /// <summary>
         ///
@@ -42,6 +46,7 @@ namespace FishAudio
         {
             return value switch
             {
+                PublicAgentTestRunStatus.Cancelled => "cancelled",
                 PublicAgentTestRunStatus.Error => "error",
                 PublicAgentTestRunStatus.Failed => "failed",
                 PublicAgentTestRunStatus.Passed => "passed",
@@ -57,6 +62,7 @@ namespace FishAudio
         {
             return value switch
             {
+                "cancelled" => PublicAgentTestRunStatus.Cancelled,
                 "error" => PublicAgentTestRunStatus.Error,
                 "failed" => PublicAgentTestRunStatus.Failed,
                 "passed" => PublicAgentTestRunStatus.Passed,

@@ -11,7 +11,7 @@ internal static partial class PhoneCallsApiGroupCommand
     public static Command Create()
     {
         var command = new Command(@"phone-calls", @"Phone Calls endpoint commands.");
-                         command.Subcommands.Add(PhoneCallsCreateAgentPhoneCallsCommandApiCommand.Create());
+                         command.Subcommands.Add(PhoneCallsAgentsCallsCreateCommandApiCommand.Create());
         CustomizeCommand(ref command);
         return command;
     }

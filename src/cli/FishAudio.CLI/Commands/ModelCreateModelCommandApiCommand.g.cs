@@ -7,7 +7,7 @@ namespace FishAudio.CLI.Commands;
 
 internal static partial class ModelCreateModelCommandApiCommand
 {
-    private static Option<global::FishAudio.CreateModelRequestVisibility3?> Visibility { get; } = new(
+    private static Option<global::FishAudio.CreateModelRequestVisibility?> Visibility { get; } = new(
         name: @"--visibility")
     {
         Description = @"Model visibility. Public requests are downgraded to private; use the web publish flow to publish publicly. Unlist allows anyone with the link to access, while private is visible only to the creator.",
@@ -83,7 +83,7 @@ internal static partial class ModelCreateModelCommandApiCommand
 
     private static Option<bool?> GenerateSample { get; } = CliRuntime.CreateNullableBoolOption(
         name: @"--generate-sample",
-        description: @"Generate default text");
+        description: @"Verified Voice Design uploads reuse the first preview unless false. Other uploads generate a new sample only when true.");
       private static Option<string?> Input { get; } = new(@"--input")
       {
           Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
@@ -125,7 +125,10 @@ internal static partial class ModelCreateModelCommandApiCommand
 
     public static Command Create(string? commandName = null)
     {
-        var command = new Command(commandName ?? @"create-model", @"Create Model for Users via API");
+        var command = new Command(commandName ?? @"create-model", @"Create Model for Users via API
+Send multipart/form-data with one binary voices part per clip. Let the
+HTTP client set the multipart boundary. A 415 means the request was
+rejected before creation. Correct the encoding before resubmitting.");
                         command.Options.Add(Visibility);
                         command.Options.Add(Type);
                         command.Options.Add(Title);
@@ -157,7 +160,7 @@ internal static partial class ModelCreateModelCommandApiCommand
         command.SetAction(async (ParseResult parseResult, CancellationToken cancellationToken) =>
             await CliRuntime.RunAsync(async () =>
             {
-                        var __requestBase = await CliRuntime.ReadRequestOrDefaultAsync<global::FishAudio.CreateModelRequest3>(
+                        var __requestBase = await CliRuntime.ReadRequestOrDefaultAsync<global::FishAudio.CreateModelRequest>(
                             parseResult,
                             Input,
                             RequestJson,

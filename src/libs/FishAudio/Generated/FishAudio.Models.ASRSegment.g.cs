@@ -4,26 +4,26 @@
 namespace FishAudio
 {
     /// <summary>
-    ///
+    /// One timed unit of the transcript, usually a word (a character or a few in languages written without spaces). It has no punctuation, speaker markers or cues, and can be normalized (`35` for `3.5`), so it does not always match `text` character for character. `start` can equal `end`. Segments carry no speaker.
     /// </summary>
     public sealed partial class ASRSegment
     {
         /// <summary>
-        ///
+        /// The text of the unit.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("text")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Text { get; set; }
 
         /// <summary>
-        ///
+        /// Start time, in seconds.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("start")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required double Start { get; set; }
 
         /// <summary>
-        ///
+        /// End time, in seconds.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("end")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -38,9 +38,15 @@ namespace FishAudio
         /// <summary>
         /// Initializes a new instance of the <see cref="ASRSegment" /> class.
         /// </summary>
-        /// <param name="text"></param>
-        /// <param name="start"></param>
-        /// <param name="end"></param>
+        /// <param name="text">
+        /// The text of the unit.
+        /// </param>
+        /// <param name="start">
+        /// Start time, in seconds.
+        /// </param>
+        /// <param name="end">
+        /// End time, in seconds.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
