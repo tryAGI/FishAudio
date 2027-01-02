@@ -15,7 +15,7 @@ namespace FishAudio
         public global::FishAudio.PublicAgentLLMFallbackModelModel? Model { get; set; }
 
         /// <summary>
-        /// A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` to keep the stored key of the fallback with the same `base_url` and `model`.<br/>
+        /// A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` or `send_session_context` to keep what is stored for the fallback with the same `base_url` and `model`.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("custom")]
@@ -55,7 +55,7 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="custom">
-        /// A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` to keep the stored key of the fallback with the same `base_url` and `model`.<br/>
+        /// A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` or `send_session_context` to keep what is stored for the fallback with the same `base_url` and `model`.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="ttftTimeoutMs">

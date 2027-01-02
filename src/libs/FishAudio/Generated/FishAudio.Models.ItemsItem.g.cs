@@ -12,7 +12,7 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
-        public global::FishAudio.GetAgentSessionsResponseItemDiscriminatorType? Type { get; }
+        public global::FishAudio.AgentsSessionsGetResponseItemDiscriminatorType? Type { get; }
 
         /// <summary>
         /// One transcript message; system messages never surface here.
@@ -262,7 +262,7 @@ namespace FishAudio
         ///
         /// </summary>
         public ItemsItem(
-            global::FishAudio.GetAgentSessionsResponseItemDiscriminatorType? type,
+            global::FishAudio.AgentsSessionsGetResponseItemDiscriminatorType? type,
             global::FishAudio.AgentSessionMessageItem? message,
             global::FishAudio.AgentSessionToolCallItem? toolCall,
             global::FishAudio.AgentSessionTransferItem? transfer,

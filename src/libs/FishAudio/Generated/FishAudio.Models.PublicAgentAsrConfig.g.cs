@@ -23,7 +23,7 @@ namespace FishAudio
         public bool? Multilingual { get; set; }
 
         /// <summary>
-        /// Enforces voice.speaking_language whatever multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. With deepgram:nova-3, speech in another language is usually not transcribed at all. Only enable it when you explicitly need to stop the agent from understanding other languages.<br/>
+        /// Enforces the agent's languages whatever multilingual says: voice.speaking_language, and with voice.additional_voices also every additional language, all recognized as usual (multilingual stays on); a session enforces the languages of the config it runs: with overrides.voice.speaking_language alone that language, with overrides.voice.additional_voices too, those languages. Speech recognized as any other language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in one of the agent's languages can occasionally be detected as another language and replaced too. With deepgram:nova-3, speech in another language is usually not transcribed at all. Only enable it when you explicitly need to stop the agent from understanding other languages.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("strict_language")]
@@ -51,7 +51,7 @@ namespace FishAudio
         /// Default Value: false
         /// </param>
         /// <param name="strictLanguage">
-        /// Enforces voice.speaking_language whatever multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. With deepgram:nova-3, speech in another language is usually not transcribed at all. Only enable it when you explicitly need to stop the agent from understanding other languages.<br/>
+        /// Enforces the agent's languages whatever multilingual says: voice.speaking_language, and with voice.additional_voices also every additional language, all recognized as usual (multilingual stays on); a session enforces the languages of the config it runs: with overrides.voice.speaking_language alone that language, with overrides.voice.additional_voices too, those languages. Speech recognized as any other language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in one of the agent's languages can occasionally be detected as another language and replaced too. With deepgram:nova-3, speech in another language is usually not transcribed at all. Only enable it when you explicitly need to stop the agent from understanding other languages.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="keyterms"></param>

@@ -4,11 +4,7 @@
 namespace FishAudio
 {
     /// <summary>
-    /// Stored/read shape. Lenient like the rest of voice: a broken shape (a<br/>
-    /// pairing a later write could never produce) reads as off rather than<br/>
-    /// raising, so a row never fails to load. An asset later soft-deleted is not<br/>
-    /// a broken shape — the session build drops it and logs a warning, this<br/>
-    /// config keeps naming it.
+    ///
     /// </summary>
     public sealed partial class AgentBackgroundSoundConfig
     {

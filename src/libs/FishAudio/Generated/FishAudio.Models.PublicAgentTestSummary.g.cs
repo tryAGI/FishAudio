@@ -38,6 +38,13 @@ namespace FishAudio
         public required global::FishAudio.PublicAgentTestSummaryTestType TestType { get; set; }
 
         /// <summary>
+        /// The test folder the test is in (`/v1/agent/test-folders`), null outside any folder.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("folder_id")]
+        public string? FolderId { get; set; }
+
+        /// <summary>
         /// Agents this test is attached to.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("agent_ids")]
@@ -72,6 +79,10 @@ namespace FishAudio
         /// <param name="testType"></param>
         /// <param name="createdAt"></param>
         /// <param name="updatedAt"></param>
+        /// <param name="folderId">
+        /// The test folder the test is in (`/v1/agent/test-folders`), null outside any folder.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="agentIds">
         /// Agents this test is attached to.
         /// </param>
@@ -85,12 +96,14 @@ namespace FishAudio
             global::FishAudio.PublicAgentTestSummaryTestType testType,
             global::System.DateTime createdAt,
             global::System.DateTime updatedAt,
+            string? folderId,
             global::System.Collections.Generic.IList<string>? agentIds)
         {
             this.TestId = testId ?? throw new global::System.ArgumentNullException(nameof(testId));
             this.WorkspaceId = workspaceId ?? throw new global::System.ArgumentNullException(nameof(workspaceId));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.TestType = testType;
+            this.FolderId = folderId;
             this.AgentIds = agentIds;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;

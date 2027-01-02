@@ -9,6 +9,43 @@ namespace FishAudio
     public sealed partial class GetWalletApiCreditResponse
     {
         /// <summary>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("has_billing_history")]
+        public bool? HasBillingHistory { get; set; }
+
+        /// <summary>
+        /// Default Value: normal
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("balance_status")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::FishAudio.JsonConverters.GetWalletApiCreditResponseBalanceStatusJsonConverter))]
+        public global::FishAudio.GetWalletApiCreditResponseBalanceStatus? BalanceStatus { get; set; }
+
+        /// <summary>
+        /// Default Value: 0
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("package_credit")]
+        public string? PackageCredit { get; set; }
+
+        /// <summary>
+        /// Default Value: 0
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("reserved_credit")]
+        public string? ReservedCredit { get; set; }
+
+        /// <summary>
+        /// Default Value: 0
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("available_credit")]
+        public string? AvailableCredit { get; set; }
+
+        /// <summary>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("has_credit")]
+        public bool? HasCredit { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("_id")]
@@ -79,6 +116,24 @@ namespace FishAudio
         /// <param name="createdAt"></param>
         /// <param name="updatedAt"></param>
         /// <param name="hasPhoneSha256"></param>
+        /// <param name="hasBillingHistory">
+        /// Default Value: false
+        /// </param>
+        /// <param name="balanceStatus">
+        /// Default Value: normal
+        /// </param>
+        /// <param name="packageCredit">
+        /// Default Value: 0
+        /// </param>
+        /// <param name="reservedCredit">
+        /// Default Value: 0
+        /// </param>
+        /// <param name="availableCredit">
+        /// Default Value: 0
+        /// </param>
+        /// <param name="hasCredit">
+        /// Default Value: false
+        /// </param>
         /// <param name="hasFreeCredit">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
@@ -93,8 +148,20 @@ namespace FishAudio
             global::System.DateTime createdAt,
             global::System.DateTime updatedAt,
             bool hasPhoneSha256,
+            bool? hasBillingHistory,
+            global::FishAudio.GetWalletApiCreditResponseBalanceStatus? balanceStatus,
+            string? packageCredit,
+            string? reservedCredit,
+            string? availableCredit,
+            bool? hasCredit,
             bool? hasFreeCredit)
         {
+            this.HasBillingHistory = hasBillingHistory;
+            this.BalanceStatus = balanceStatus;
+            this.PackageCredit = packageCredit;
+            this.ReservedCredit = reservedCredit;
+            this.AvailableCredit = availableCredit;
+            this.HasCredit = hasCredit;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.UserId = userId ?? throw new global::System.ArgumentNullException(nameof(userId));
             this.Credit = credit ?? throw new global::System.ArgumentNullException(nameof(credit));

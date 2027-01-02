@@ -36,6 +36,13 @@ namespace FishAudio
         public bool? RetryCallerIdSync { get; set; }
 
         /// <summary>
+        /// `whatsapp` numbers only: a partial object of switches (`calling_enabled`, `messaging_enabled`, `audio_reply_enabled`, `typing_indicator_enabled`). Keys you send change, keys you omit or send as `null` stay. Turning calling on or off is also applied at Meta. The field itself cannot be `null`; omit it to change no switch.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("whatsapp_settings")]
+        public global::FishAudio.PublicWhatsAppSettingsPayload? WhatsappSettings { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -59,6 +66,10 @@ namespace FishAudio
         /// Re-apply the current caller ID policy after a failed synchronization.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="whatsappSettings">
+        /// `whatsapp` numbers only: a partial object of switches (`calling_enabled`, `messaging_enabled`, `audio_reply_enabled`, `typing_indicator_enabled`). Keys you send change, keys you omit or send as `null` stay. Turning calling on or off is also applied at Meta. The field itself cannot be `null`; omit it to change no switch.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -66,12 +77,14 @@ namespace FishAudio
             string? label,
             string? agentId,
             global::FishAudio.PublicPhoneNumberUpdatePayloadTransferCallerId? transferCallerId,
-            bool? retryCallerIdSync)
+            bool? retryCallerIdSync,
+            global::FishAudio.PublicWhatsAppSettingsPayload? whatsappSettings)
         {
             this.Label = label;
             this.AgentId = agentId;
             this.TransferCallerId = transferCallerId;
             this.RetryCallerIdSync = retryCallerIdSync;
+            this.WhatsappSettings = whatsappSettings;
         }
 
         /// <summary>

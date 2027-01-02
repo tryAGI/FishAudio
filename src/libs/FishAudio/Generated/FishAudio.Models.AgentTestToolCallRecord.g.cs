@@ -4,7 +4,7 @@
 namespace FishAudio
 {
     /// <summary>
-    /// One tool the agent invoked during the simulation, as the runtime ledger recorded it.
+    /// One tool the agent invoked in a test run, as the runtime recorded it.
     /// </summary>
     public sealed partial class AgentTestToolCallRecord
     {

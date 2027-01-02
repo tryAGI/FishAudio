@@ -8,7 +8,7 @@ namespace FishAudio
         /// Text to Speech
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -19,7 +19,7 @@ namespace FishAudio
         ///   --url https://api.fish.audio/v1/tts \<br/>
         ///   --header 'Authorization: Bearer &lt;token&gt;' \<br/>
         ///   --header 'Content-Type: application/json' \<br/>
-        ///   --header 'model: s2.1-pro-free' \<br/>
+        ///   --header 'model: s3-pro' \<br/>
         ///   --data '{<br/>
         ///     "text": "Hello! Welcome to Fish Audio.",<br/>
         ///     "reference_id": "model-id",<br/>
@@ -43,7 +43,7 @@ namespace FishAudio
         ///     "early_stop_threshold": 1<br/>
         ///   }'
         /// </remarks>
-        global::System.Threading.Tasks.Task CreateTtsWithMessagePackAsync(
+        global::System.Threading.Tasks.Task<byte[]> CreateTtsWithMessagePackAsync(
 
             global::FishAudio.TTSRequest request,
             global::FishAudio.CreateTtsModel? model = default,
@@ -53,7 +53,7 @@ namespace FishAudio
         /// Text to Speech
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -64,7 +64,7 @@ namespace FishAudio
         ///   --url https://api.fish.audio/v1/tts \<br/>
         ///   --header 'Authorization: Bearer &lt;token&gt;' \<br/>
         ///   --header 'Content-Type: application/json' \<br/>
-        ///   --header 'model: s2.1-pro-free' \<br/>
+        ///   --header 'model: s3-pro' \<br/>
         ///   --data '{<br/>
         ///     "text": "Hello! Welcome to Fish Audio.",<br/>
         ///     "reference_id": "model-id",<br/>
@@ -88,7 +88,7 @@ namespace FishAudio
         ///     "early_stop_threshold": 1<br/>
         ///   }'
         /// </remarks>
-        global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse> CreateTtsWithMessagePackAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::System.IO.Stream> CreateTtsWithMessagePackAsStreamAsync(
 
             global::FishAudio.TTSRequest request,
             global::FishAudio.CreateTtsModel? model = default,
@@ -98,7 +98,117 @@ namespace FishAudio
         /// Text to Speech
         /// </summary>
         /// <param name="model">
-        /// Default Value: s2.1-pro
+        /// Default Value: s3-pro
+        /// </param>
+        /// <param name="request"></param>
+        /// <returns>The response metadata and an unbuffered body stream. The caller must dispose Body to release the HTTP response.</returns>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::FishAudio.ApiException"></exception>
+        /// <remarks>
+        /// curl --request POST \<br/>
+        ///   --url https://api.fish.audio/v1/tts \<br/>
+        ///   --header 'Authorization: Bearer &lt;token&gt;' \<br/>
+        ///   --header 'Content-Type: application/json' \<br/>
+        ///   --header 'model: s3-pro' \<br/>
+        ///   --data '{<br/>
+        ///     "text": "Hello! Welcome to Fish Audio.",<br/>
+        ///     "reference_id": "model-id",<br/>
+        ///     "temperature": 0.7,<br/>
+        ///     "top_p": 0.7,<br/>
+        ///     "prosody": {<br/>
+        ///       "speed": 1,<br/>
+        ///       "volume": 0,<br/>
+        ///       "normalize_loudness": true<br/>
+        ///     },<br/>
+        ///     "chunk_length": 300,<br/>
+        ///     "normalize": true,<br/>
+        ///     "format": "mp3",<br/>
+        ///     "sample_rate": 44100,<br/>
+        ///     "mp3_bitrate": 128,<br/>
+        ///     "latency": "normal",<br/>
+        ///     "max_new_tokens": 1024,<br/>
+        ///     "repetition_penalty": 1.2,<br/>
+        ///     "min_chunk_length": 50,<br/>
+        ///     "condition_on_previous_chunks": true,<br/>
+        ///     "early_stop_threshold": 1<br/>
+        ///   }'
+        /// </remarks>
+        global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<global::System.IO.Stream>> CreateTtsWithMessagePackAsStreamAsResponseAsync(
+
+            global::FishAudio.TTSRequest request,
+            global::FishAudio.CreateTtsModel? model = default,
+            global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Text to Speech
+        /// </summary>
+        /// <param name="model">
+        /// Default Value: s3-pro
+        /// </param>
+        /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::FishAudio.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> CreateTtsWithMessagePackWriteToAsync(
+
+            global::FishAudio.TTSRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::FishAudio.CreateTtsModel? model = default,
+            global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Text to Speech
+        /// </summary>
+        /// <param name="model">
+        /// Default Value: s3-pro
+        /// </param>
+        /// <param name="request"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::FishAudio.ApiException"></exception>
+        /// <remarks>
+        /// curl --request POST \<br/>
+        ///   --url https://api.fish.audio/v1/tts \<br/>
+        ///   --header 'Authorization: Bearer &lt;token&gt;' \<br/>
+        ///   --header 'Content-Type: application/json' \<br/>
+        ///   --header 'model: s3-pro' \<br/>
+        ///   --data '{<br/>
+        ///     "text": "Hello! Welcome to Fish Audio.",<br/>
+        ///     "reference_id": "model-id",<br/>
+        ///     "temperature": 0.7,<br/>
+        ///     "top_p": 0.7,<br/>
+        ///     "prosody": {<br/>
+        ///       "speed": 1,<br/>
+        ///       "volume": 0,<br/>
+        ///       "normalize_loudness": true<br/>
+        ///     },<br/>
+        ///     "chunk_length": 300,<br/>
+        ///     "normalize": true,<br/>
+        ///     "format": "mp3",<br/>
+        ///     "sample_rate": 44100,<br/>
+        ///     "mp3_bitrate": 128,<br/>
+        ///     "latency": "normal",<br/>
+        ///     "max_new_tokens": 1024,<br/>
+        ///     "repetition_penalty": 1.2,<br/>
+        ///     "min_chunk_length": 50,<br/>
+        ///     "condition_on_previous_chunks": true,<br/>
+        ///     "early_stop_threshold": 1<br/>
+        ///   }'
+        /// </remarks>
+        global::System.Threading.Tasks.Task<global::FishAudio.AutoSDKHttpResponse<byte[]>> CreateTtsWithMessagePackAsResponseAsync(
+
+            global::FishAudio.TTSRequest request,
+            global::FishAudio.CreateTtsModel? model = default,
+            global::FishAudio.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Text to Speech
+        /// </summary>
+        /// <param name="model">
+        /// Default Value: s3-pro
         /// </param>
         /// <param name="text">
         /// Text to convert to speech.
@@ -112,10 +222,10 @@ namespace FishAudio
         /// Default Value: 0.7F
         /// </param>
         /// <param name="references">
-        /// Inline voice references for zero-shot cloning. Requires MessagePack (not JSON). For single speaker, provide an array of ReferenceAudio objects. For multiple speakers, provide an array of arrays where each inner array contains references for one speaker. **Multi-speaker is available with the S2 family (`s2-pro`, `s2.1-pro`, `s2.1-pro-free`) and `drama-3`, not `s1`.** The speaker index corresponds to the index in reference_id array. Example for multi-speaker: [[{audio, text}], [{audio, text}, {audio, text}]] for 2 speakers where speaker 1 has 2 reference samples.
+        /// Inline voice references for zero-shot cloning. Requires MessagePack (not JSON). For single speaker, provide an array of ReferenceAudio objects. For multiple speakers, provide an array of arrays where each inner array contains references for one speaker. **Multi-speaker is available with `s3-pro`, `s3-pro-free`, the S2 family (`s2-pro`, `s2.1-pro`), and `drama-3`, not `s1`.** The speaker index corresponds to the index in reference_id array. Example for multi-speaker: [[{audio, text}], [{audio, text}, {audio, text}]] for 2 speakers where speaker 1 has 2 reference samples.
         /// </param>
         /// <param name="referenceId">
-        /// Voice model ID(s) from Fish Audio library or your custom models. For single-speaker synthesis, provide a string. For multi-speaker synthesis (dialogue), provide an array of model IDs. **Multi-speaker is available with the S2 family (`s2-pro`, `s2.1-pro`, `s2.1-pro-free`) and `drama-3`, not `s1`.** When using multiple speakers, use speaker tags in your text like `&lt;|speaker:0|&gt;` and `&lt;|speaker:1|&gt;` to indicate speaker changes. Example: `&lt;|speaker:0|&gt;Hello!&lt;|speaker:1|&gt;Hi there!&lt;|speaker:0|&gt;How are you?` with `reference_id: ["speaker-a-id", "speaker-b-id"]`.<br/>
+        /// Voice model ID(s) from Fish Audio library or your custom models. For single-speaker synthesis, provide a string. For multi-speaker synthesis (dialogue), provide an array of model IDs. **Multi-speaker is available with `s3-pro`, `s3-pro-free`, the S2 family (`s2-pro`, `s2.1-pro`), and `drama-3`, not `s1`.** When using multiple speakers, use speaker tags in your text like `&lt;|speaker:0|&gt;` and `&lt;|speaker:1|&gt;` to indicate speaker changes. Example: `&lt;|speaker:0|&gt;Hello!&lt;|speaker:1|&gt;Hi there!&lt;|speaker:0|&gt;How are you?` with `reference_id: ["speaker-a-id", "speaker-b-id"]`.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="prosody">
@@ -152,7 +262,7 @@ namespace FishAudio
         /// </param>
         /// <param name="latency">
         /// Latency-quality trade-off. normal: best quality, balanced: reduced latency, low: lowest latency.<br/>
-        /// Default Value: normal
+        /// Default Value: balanced
         /// </param>
         /// <param name="maxNewTokens">
         /// Maximum audio tokens to generate per text chunk.<br/>
@@ -185,7 +295,7 @@ namespace FishAudio
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task CreateTtsWithMessagePackAsync(
+        global::System.Threading.Tasks.Task<byte[]> CreateTtsWithMessagePackAsync(
             string text,
             global::FishAudio.CreateTtsModel? model = default,
             double? temperature = default,

@@ -22,7 +22,7 @@ internal static partial class ModelGetModelCommandApiCommand
     private static Option<string?> Title { get; } = new(
         name: @"--title")
     {
-        Description = @"Title to filter models",
+        Description = @"Search term. Matches the voice title, description and tags; with self, the title only.",
     };
 
     private static Option<global::FishAudio.AnyOf<global::System.Collections.Generic.IList<string>, string>?> Tag { get; } = new(
@@ -44,7 +44,7 @@ internal static partial class ModelGetModelCommandApiCommand
     private static Option<global::FishAudio.AnyOf<global::System.Collections.Generic.IList<string>, string>?> Language { get; } = new(
         name: @"--language")
     {
-        Description = @"Language to filter models",
+        Description = @"Language to filter models. Repeatable; a voice in any of the given languages is returned.",
     };
 
     private static Option<global::FishAudio.AnyOf<global::System.Collections.Generic.IList<string>, string>?> TitleLanguage { get; } = new(
@@ -63,13 +63,19 @@ internal static partial class ModelGetModelCommandApiCommand
         name: @"--licensed",
         description: @"If True, only voices licensed by Fish Audio (rights secured from the voice owner) are returned; ignored if self is True");
 
+    private static Option<global::FishAudio.AnyOf<global::System.Collections.Generic.IList<global::FishAudio.GetModelSourceItem>, global::FishAudio.GetModelSource2?>?> Source { get; } = new(
+        name: @"--source")
+    {
+        Description = @"Filter by how a voice was made: pvc (professional voice clone), licensed, voice_design (AI-designed from a text description), or normal (everything else). Repeatable; a voice matching any value is returned. Combines with the other filters; ignored if self is True. With the default sort_by=score and no title, the results are the 200 top-ranked matches; sort by created_at or task_count to page past them.",
+    };
+
     private static Option<global::FishAudio.GetModelSortBy?> SortBy { get; } = new(
         name: @"--sort-by")
     {
         Description = @"",
     };
 
-                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetModelResponse value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetModelResponse4 value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -85,7 +91,7 @@ internal static partial class ModelGetModelCommandApiCommand
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetModelResponse value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetModelResponse4 value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 
@@ -104,6 +110,7 @@ internal static partial class ModelGetModelCommandApiCommand
                         command.Options.Add(TitleLanguage);
                         command.Options.Add(Visibility);
                         command.Options.Add(Licensed);
+                        command.Options.Add(Source);
                         command.Options.Add(SortBy);
 
 
@@ -120,6 +127,7 @@ internal static partial class ModelGetModelCommandApiCommand
                         var titleLanguage = parseResult.GetValue(TitleLanguage);
                         var visibility = parseResult.GetValue(Visibility);
                         var licensed = parseResult.GetValue(Licensed);
+                        var source = parseResult.GetValue(Source);
                         var sortBy = parseResult.GetValue(SortBy);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 
@@ -135,6 +143,7 @@ internal static partial class ModelGetModelCommandApiCommand
                                     titleLanguage: titleLanguage,
                                     visibility: visibility,
                                     licensed: licensed,
+                                    source: source,
                                     sortBy: sortBy,
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 

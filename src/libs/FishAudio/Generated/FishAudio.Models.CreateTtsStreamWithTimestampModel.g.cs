@@ -4,7 +4,7 @@
 namespace FishAudio
 {
     /// <summary>
-    /// Default Value: s2.1-pro
+    /// Default Value: s3-pro
     /// </summary>
     public enum CreateTtsStreamWithTimestampModel
     {
@@ -28,6 +28,14 @@ namespace FishAudio
         ///
         /// </summary>
         S21ProFree,
+        /// <summary>
+        ///
+        /// </summary>
+        S3Pro,
+        /// <summary>
+        ///
+        /// </summary>
+        S3ProFree,
     }
 
     /// <summary>
@@ -47,6 +55,8 @@ namespace FishAudio
                 CreateTtsStreamWithTimestampModel.S2Pro => "s2-pro",
                 CreateTtsStreamWithTimestampModel.S21Pro => "s2.1-pro",
                 CreateTtsStreamWithTimestampModel.S21ProFree => "s2.1-pro-free",
+                CreateTtsStreamWithTimestampModel.S3Pro => "s3-pro",
+                CreateTtsStreamWithTimestampModel.S3ProFree => "s3-pro-free",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -62,6 +72,8 @@ namespace FishAudio
                 "s2-pro" => CreateTtsStreamWithTimestampModel.S2Pro,
                 "s2.1-pro" => CreateTtsStreamWithTimestampModel.S21Pro,
                 "s2.1-pro-free" => CreateTtsStreamWithTimestampModel.S21ProFree,
+                "s3-pro" => CreateTtsStreamWithTimestampModel.S3Pro,
+                "s3-pro-free" => CreateTtsStreamWithTimestampModel.S3ProFree,
                 _ => null,
             };
         }

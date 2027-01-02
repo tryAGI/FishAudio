@@ -13,7 +13,7 @@ internal static partial class PronunciationDictionariesGetPronunciationDictionar
         Description = @"",
     };
 
-                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetPronunciationDictionariesResponse7 value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.GetPronunciationDictionariesResponse5 value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -29,7 +29,7 @@ internal static partial class PronunciationDictionariesGetPronunciationDictionar
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetPronunciationDictionariesResponse7 value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.GetPronunciationDictionariesResponse5 value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 
