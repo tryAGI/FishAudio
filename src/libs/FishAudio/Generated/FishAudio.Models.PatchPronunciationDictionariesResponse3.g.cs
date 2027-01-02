@@ -16,7 +16,7 @@ namespace FishAudio
         public required int Status { get; set; }
 
         /// <summary>
-        ///
+        /// Human-readable text. It differs between errors with the same status, so do not match on it; use the HTTP status, and `reason` when present.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("message")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -38,7 +38,9 @@ namespace FishAudio
         /// Initializes a new instance of the <see cref="PatchPronunciationDictionariesResponse3" /> class.
         /// </summary>
         /// <param name="status"></param>
-        /// <param name="message"></param>
+        /// <param name="message">
+        /// Human-readable text. It differs between errors with the same status, so do not match on it; use the HTTP status, and `reason` when present.
+        /// </param>
         /// <param name="reason">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>

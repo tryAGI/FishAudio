@@ -47,6 +47,18 @@ namespace FishAudio
         public int? Seq { get; set; }
 
         /// <summary>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("answered_by_model")]
+        public global::FishAudio.AgentSessionLlmModelRef? AnsweredByModel { get; set; }
+
+        /// <summary>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tool_line")]
+        public bool? ToolLine { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -69,6 +81,12 @@ namespace FishAudio
         /// <param name="seq">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="answeredByModel">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="toolLine">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -78,7 +96,9 @@ namespace FishAudio
             int? turnId,
             string? nodeId,
             string? createdAt,
-            int? seq)
+            int? seq,
+            global::FishAudio.AgentSessionLlmModelRef? answeredByModel,
+            bool? toolLine)
         {
             this.Role = role;
             this.Text = text;
@@ -86,6 +106,8 @@ namespace FishAudio
             this.NodeId = nodeId;
             this.CreatedAt = createdAt;
             this.Seq = seq;
+            this.AnsweredByModel = answeredByModel;
+            this.ToolLine = toolLine;
         }
 
         /// <summary>

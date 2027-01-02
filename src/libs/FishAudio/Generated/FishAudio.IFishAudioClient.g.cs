@@ -56,6 +56,16 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        public AgentDisclosureClipsClient AgentDisclosureClips { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AgentLlmModelsClient AgentLlmModels { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public AgentSessionsClient AgentSessions { get; }
 
         /// <summary>
@@ -72,6 +82,41 @@ namespace FishAudio
         ///
         /// </summary>
         public AgentsClient Agents { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AuditLogsClient AuditLogs { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AuthClient Auth { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public BillingClient Billing { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CampaignsClient Campaigns { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public DoNotCallClient DoNotCall { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public IntegrationsClient Integrations { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public KnowledgeFoldersClient KnowledgeFolders { get; }
 
         /// <summary>
         ///
@@ -107,6 +152,11 @@ namespace FishAudio
         ///
         /// </summary>
         public PronunciationDictionariesClient PronunciationDictionaries { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public TemplatesClient Templates { get; }
 
         /// <summary>
         ///

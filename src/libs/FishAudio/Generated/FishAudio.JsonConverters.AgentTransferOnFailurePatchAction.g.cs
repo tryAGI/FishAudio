@@ -18,7 +18,7 @@ namespace FishAudio.JsonConverters
                     var stringValue = reader.GetString();
                     if (stringValue != null)
                     {
-                        return global::FishAudio.AgentTransferOnFailurePatchActionExtensions.ToEnum(stringValue) ?? throw new global::System.Text.Json.JsonException($"Unknown value '{stringValue}' for global::FishAudio.AgentTransferOnFailurePatchAction.");
+                        return global::FishAudio.AgentTransferOnFailurePatchActionExtensions.ToEnum(stringValue) ?? default;
                     }
 
                     break;

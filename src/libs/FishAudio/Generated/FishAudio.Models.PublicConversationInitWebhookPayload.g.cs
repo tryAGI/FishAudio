@@ -30,7 +30,7 @@ namespace FishAudio
         public int? KeepPreviousSecretForSeconds { get; set; }
 
         /// <summary>
-        /// How long the platform waits for the endpoint before connecting the call without variables.<br/>
+        /// How long the platform waits for the endpoint before connecting the call without its answer.<br/>
         /// Default Value: 5
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("timeout_seconds")]
@@ -55,7 +55,7 @@ namespace FishAudio
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="timeoutSeconds">
-        /// How long the platform waits for the endpoint before connecting the call without variables.<br/>
+        /// How long the platform waits for the endpoint before connecting the call without its answer.<br/>
         /// Default Value: 5
         /// </param>
 #if NET7_0_OR_GREATER

@@ -19,6 +19,14 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        ApiHangup,
+        /// <summary>
+        ///
+        /// </summary>
+        CallRejected,
+        /// <summary>
+        ///
+        /// </summary>
         Cancelled,
         /// <summary>
         ///
@@ -47,7 +55,19 @@ namespace FishAudio
         /// <summary>
         ///
         /// </summary>
+        OutOfCredit,
+        /// <summary>
+        ///
+        /// </summary>
         RoomJoinTimeout,
+        /// <summary>
+        ///
+        /// </summary>
+        SttFailure,
+        /// <summary>
+        ///
+        /// </summary>
+        TtsFailure,
         /// <summary>
         ///
         /// </summary>
@@ -68,6 +88,8 @@ namespace FishAudio
             {
                 AgentSessionSummaryEndReason.AgentHangup => "agent_hangup",
                 AgentSessionSummaryEndReason.AgentJoinTimeout => "agent_join_timeout",
+                AgentSessionSummaryEndReason.ApiHangup => "api_hangup",
+                AgentSessionSummaryEndReason.CallRejected => "call_rejected",
                 AgentSessionSummaryEndReason.Cancelled => "cancelled",
                 AgentSessionSummaryEndReason.ConversationTimeout => "conversation_timeout",
                 AgentSessionSummaryEndReason.DialFailed => "dial_failed",
@@ -75,7 +97,10 @@ namespace FishAudio
                 AgentSessionSummaryEndReason.HeartbeatTimeout => "heartbeat_timeout",
                 AgentSessionSummaryEndReason.InternalError => "internal_error",
                 AgentSessionSummaryEndReason.LlmEndpointFailure => "llm_endpoint_failure",
+                AgentSessionSummaryEndReason.OutOfCredit => "out_of_credit",
                 AgentSessionSummaryEndReason.RoomJoinTimeout => "room_join_timeout",
+                AgentSessionSummaryEndReason.SttFailure => "stt_failure",
+                AgentSessionSummaryEndReason.TtsFailure => "tts_failure",
                 AgentSessionSummaryEndReason.UserHangup => "user_hangup",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -89,6 +114,8 @@ namespace FishAudio
             {
                 "agent_hangup" => AgentSessionSummaryEndReason.AgentHangup,
                 "agent_join_timeout" => AgentSessionSummaryEndReason.AgentJoinTimeout,
+                "api_hangup" => AgentSessionSummaryEndReason.ApiHangup,
+                "call_rejected" => AgentSessionSummaryEndReason.CallRejected,
                 "cancelled" => AgentSessionSummaryEndReason.Cancelled,
                 "conversation_timeout" => AgentSessionSummaryEndReason.ConversationTimeout,
                 "dial_failed" => AgentSessionSummaryEndReason.DialFailed,
@@ -96,7 +123,10 @@ namespace FishAudio
                 "heartbeat_timeout" => AgentSessionSummaryEndReason.HeartbeatTimeout,
                 "internal_error" => AgentSessionSummaryEndReason.InternalError,
                 "llm_endpoint_failure" => AgentSessionSummaryEndReason.LlmEndpointFailure,
+                "out_of_credit" => AgentSessionSummaryEndReason.OutOfCredit,
                 "room_join_timeout" => AgentSessionSummaryEndReason.RoomJoinTimeout,
+                "stt_failure" => AgentSessionSummaryEndReason.SttFailure,
+                "tts_failure" => AgentSessionSummaryEndReason.TtsFailure,
                 "user_hangup" => AgentSessionSummaryEndReason.UserHangup,
                 _ => null,
             };

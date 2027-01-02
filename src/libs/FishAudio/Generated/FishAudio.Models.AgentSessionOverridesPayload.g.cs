@@ -4,54 +4,65 @@
 namespace FishAudio
 {
     /// <summary>
-    /// Wire twin of @fishaudio/agent-protocol `SessionOverrides` (session.ts).<br/>
-    /// Every field must be allow-listed in Agent.overrides_allowed; unauthorized<br/>
-    /// fields fail session creation loudly rather than being silently dropped.
+    /// The agent config this session runs instead of the published one, with<br/>
+    /// the shape and rules of `PATCH /v1/agent/agents/{agent_id}/config`: each<br/>
+    /// section sent is laid over the published config, a field left out keeps<br/>
+    /// the agent's value.<br/>
+    /// The flat fields from before (`system_prompt`, `first_message*`,<br/>
+    /// `voice_id`, `language`) are deprecated aliases of their `prompt` and<br/>
+    /// `voice` paths. A section and an alias of it in one request is a 422.
     /// </summary>
     public sealed partial class AgentSessionOverridesPayload
     {
         /// <summary>
+        /// Replaces prompt fields for this session. Sending only `first_message` speaks it as a fixed opener and only `first_message_prompt` generates the opener, unless `first_message_mode` says otherwise. Both without a mode is a 422.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("first_message")]
-        public string? FirstMessage { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("prompt")]
+        public global::FishAudio.PublicAgentPromptPatch? Prompt { get; set; }
 
         /// <summary>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("first_message_prompt")]
-        public string? FirstMessagePrompt { get; set; }
-
-        /// <summary>
-        /// Limited to 32000 tokens (o200k_base), same budget as the configured prompt it replaces.<br/>
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("system_prompt")]
-        public string? SystemPrompt { get; set; }
-
-        /// <summary>
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("voice_id")]
-        public string? VoiceId { get; set; }
-
-        /// <summary>
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("language")]
-        public global::FishAudio.AgentSessionOverridesPayloadLanguage? Language { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("voice")]
+        public global::FishAudio.PublicAgentVoicePatch? Voice { get; set; }
 
         /// <summary>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("asr")]
-        public global::FishAudio.AgentSessionAsrOverridesPayload? Asr { get; set; }
+        public global::FishAudio.PublicAgentAsrPatch? Asr { get; set; }
+
+        /// <summary>
+        /// `keypad_menu` applies to inbound calls, `outbound` to outbound calls and `transfer_destinations` to phone calls.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("conversation")]
+        public global::FishAudio.PublicAgentConversationPatch? Conversation { get; set; }
+
+        /// <summary>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("guardrails")]
+        public global::FishAudio.PublicAgentGuardrailsPatch? Guardrails { get; set; }
+
+        /// <summary>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("context")]
+        public global::FishAudio.PublicAgentContextPatch? Context { get; set; }
 
         /// <summary>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("llm")]
-        public global::FishAudio.AgentSessionLlmOverridesPayload? Llm { get; set; }
+        public global::FishAudio.PublicAgentLLMPatch? Llm { get; set; }
+
+        /// <summary>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
+        public global::FishAudio.AgentSessionToolsOverridesPayload? Tools { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -62,47 +73,53 @@ namespace FishAudio
         /// <summary>
         /// Initializes a new instance of the <see cref="AgentSessionOverridesPayload" /> class.
         /// </summary>
-        /// <param name="firstMessage">
+        /// <param name="prompt">
+        /// Replaces prompt fields for this session. Sending only `first_message` speaks it as a fixed opener and only `first_message_prompt` generates the opener, unless `first_message_mode` says otherwise. Both without a mode is a 422.<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
-        /// <param name="firstMessagePrompt">
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </param>
-        /// <param name="systemPrompt">
-        /// Limited to 32000 tokens (o200k_base), same budget as the configured prompt it replaces.<br/>
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </param>
-        /// <param name="voiceId">
-        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
-        /// </param>
-        /// <param name="language">
+        /// <param name="voice">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
         /// <param name="asr">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="conversation">
+        /// `keypad_menu` applies to inbound calls, `outbound` to outbound calls and `transfer_destinations` to phone calls.<br/>
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="guardrails">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="context">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
         /// <param name="llm">
+        /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
+        /// </param>
+        /// <param name="tools">
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AgentSessionOverridesPayload(
-            string? firstMessage,
-            string? firstMessagePrompt,
-            string? systemPrompt,
-            string? voiceId,
-            global::FishAudio.AgentSessionOverridesPayloadLanguage? language,
-            global::FishAudio.AgentSessionAsrOverridesPayload? asr,
-            global::FishAudio.AgentSessionLlmOverridesPayload? llm)
+            global::FishAudio.PublicAgentPromptPatch? prompt,
+            global::FishAudio.PublicAgentVoicePatch? voice,
+            global::FishAudio.PublicAgentAsrPatch? asr,
+            global::FishAudio.PublicAgentConversationPatch? conversation,
+            global::FishAudio.PublicAgentGuardrailsPatch? guardrails,
+            global::FishAudio.PublicAgentContextPatch? context,
+            global::FishAudio.PublicAgentLLMPatch? llm,
+            global::FishAudio.AgentSessionToolsOverridesPayload? tools)
         {
-            this.FirstMessage = firstMessage;
-            this.FirstMessagePrompt = firstMessagePrompt;
-            this.SystemPrompt = systemPrompt;
-            this.VoiceId = voiceId;
-            this.Language = language;
+            this.Prompt = prompt;
+            this.Voice = voice;
             this.Asr = asr;
+            this.Conversation = conversation;
+            this.Guardrails = guardrails;
+            this.Context = context;
             this.Llm = llm;
+            this.Tools = tools;
         }
 
         /// <summary>

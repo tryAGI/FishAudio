@@ -1,0 +1,249 @@
+#nullable enable
+#pragma warning disable CS0618
+
+using System.CommandLine;
+
+namespace FishAudio.CLI.Commands;
+
+internal static partial class AgentSessionsAgentsSessionsCreateCommandApiCommand
+{
+    private static Option<string?> Origin { get; } = new(
+        name: @"--origin")
+    {
+        Description = @"",
+    };
+
+    private static Option<string> AgentId { get; } = new(
+        name: @"--agent-id")
+    {
+        Description = @"",
+        Required = true,
+    };
+
+    private static Option<string?> NameOption { get; } = new(
+        name: @"--name")
+    {
+        Description = @"",
+    };
+
+    private static Option<string?> ClientTimezone { get; } = new(
+        name: @"--client-timezone")
+    {
+        Description = @"The end user's device timezone as an IANA name (like `Asia/Tokyo`), used as a fallback hint: it applies only when neither `timezone` nor the agent's configured timezone is set, and invalid values are ignored rather than rejected. The Web SDK fills it automatically from the browser for public agents. When your backend creates the session, forward the value from your client.",
+    };
+
+    private static Option<global::FishAudio.AgentSessionOverridesPayload?> Overrides { get; } = new(
+        name: @"--overrides")
+    {
+        Description = @"",
+    };
+
+    private static Option<object?> DynamicVariables { get; } = new(
+        name: @"--dynamic-variables")
+    {
+        Description = @"",
+    };
+
+    private static Option<string?> EndUserId { get; } = new(
+        name: @"--end-user-id")
+    {
+        Description = @"Your identifier for the end user, stored verbatim. Returned on session reads and webhooks, and filterable with `GET /v1/agent/sessions?end_user_id=`.",
+    };
+
+    private static Option<object?> Metadata { get; } = new(
+        name: @"--metadata")
+    {
+        Description = @"",
+    };
+
+    private static Option<object?> LlmExtraBody { get; } = new(
+        name: @"--llm-extra-body")
+    {
+        Description = @"",
+    };
+
+    private static Option<bool?> ToolEvents { get; } = CliRuntime.CreateNullableBoolOption(
+        name: @"--tool-events",
+        description: @"");
+      private static Option<string?> Input { get; } = new(@"--input")
+      {
+          Description = "Load request JSON from a file path, '-' for stdin, or an inline JSON object/array string.",
+      };
+
+      private static Option<string?> RequestJson { get; } = new(@"--request-json")
+      {
+          Description = "Request body as JSON.",
+          Hidden = true,
+      };
+
+      private static Option<string?> RequestFile { get; } = new(@"--request-file")
+      {
+          Description = "Path to a JSON request file, or '-' for stdin.",
+          Hidden = true,
+      };
+
+                    private static string FormatResponse(ParseResult parseResult, global::FishAudio.AgentsSessionsCreateResponse value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+                    {
+                        string? text = null;
+                        CustomizeResponseText(parseResult, value, ref text);
+                        if (!string.IsNullOrWhiteSpace(text))
+                        {
+                            return text;
+                        }
+
+                        var hints = new Dictionary<string, CliFormatHint>(StringComparer.OrdinalIgnoreCase)
+                        {
+                        };
+                        CustomizeResponseFormatHints(hints);
+                        return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
+                    }
+
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::FishAudio.AgentsSessionsCreateResponse value, ref string? text);
+                    static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
+
+
+    static partial void CustomizeCommand(ref Command command);
+
+    public static Command Create(string? commandName = null)
+    {
+        var command = new Command(commandName ?? @"agents-sessions-create", @"Create Agent Session
+Start a conversation session with an agent and receive a join token for the
+session transport (currently LiveKit WebRTC). Authenticate with an API key to
+start sessions with any agent in your team; without credentials only agents
+published as public are reachable, and when the agent restricts origins the
+request `Origin` must match its allowed origins.
+
+This call only issues the join token. The conversation starts when a client
+(the web SDK or the widget) joins with it, so create a session when a user
+starts a call, one per call. A session that no client joins before
+`expires_at` ends as `failed`.
+
+`overrides` is the agent config this session runs instead of the
+published one, in the shape of `PATCH /v1/agent/agents/{agent_id}/config`
+with the same rules: each section sent is laid over the published config,
+and a field left out keeps the agent's value. A session can override
+`prompt`, `voice`, `asr`, `conversation`, `guardrails`, `context`, `llm`
+and `tools.system_tools`. `variables`, `analysis`, `webhooks`,
+`knowledge_base` and the other `tools` fields are a 422: code that runs
+after the call reads them from the published version. Sending only
+`prompt.first_message` speaks it as a fixed opener, only
+`prompt.first_message_prompt` generates the opener.
+
+`overrides.voice.additional_voices` replaces the agent's
+`voice.additional_voices` for this session, same shape: the session opens
+in its speaking language and may switch to each listed language, speaking
+it in its `voice_id`; `[]` keeps it in one language. A session that sets
+`overrides.voice.speaking_language` (or the deprecated `language`)
+without `overrides.voice.additional_voices` stays in that one language:
+the agent's additional languages are not offered. A session that
+overrides `voice` or `asr` and ends up with additional languages is
+checked as publishing checks the agent's: 422 with reason
+`incompatible_languages` and `problems` when its speech model, speech
+recognition model or a language's voice cannot handle one of them.
+
+With an API key every section is open. Overriding `llm.custom`,
+`llm.fallback` or `conversation.transfer_destinations` also needs the
+`agents:write` scope, else 403. Without credentials only
+`voice.voice_id` and `voice.speaking_language` can be overridden, each
+while the agent's `overrides_allowed` has `voice_id` or `language`, and
+`record_audio` and `llm_extra_body` are a 400.
+
+The flat fields from before (`system_prompt`, `first_message*`,
+`voice_id`, `language`) and the top-level `timezone`, `record_audio` and
+`context` are deprecated and still accepted. One of them sent with the
+section it belongs to is a 422.
+
+The session detail returns the overrides the session ran with.
+
+An agent whose `voice.engine` is `live3` with `voice.live3_fallback`
+`none` answers 422 with `reason: ""live3_setup_unsupported""` when live3
+cannot run the session with its overrides applied: a
+language live3 does not speak, one of live3's own voices with a language
+other than English, or a voice that is no Voice Library voice or clone
+of the workspace. `mismatches` lists each one as
+`{reason, detail, message}`. Nothing is started.
+
+When every concurrent line of your team is in use the answer is 429 with
+`code: concurrency_limit_exceeded`, a `retry_after` in seconds and a
+`Retry-After` header. The limit of a pay as you go team grows with its
+total top-ups, and burst admits sessions above it.
+
+When the session has no voice it can speak the answer is 422 with
+`code: voice_unavailable`: the agent's voice was deleted from the Voice
+Library or taken down since it was saved (the voice of one of its
+`voice.additional_voices` too), or `overrides.voice.voice_id` or an
+entry of `overrides.voice.additional_voices` names a voice the agent's
+workspace cannot use. Select another voice.");
+                        command.Options.Add(Origin);
+                        command.Options.Add(AgentId);
+                        command.Options.Add(NameOption);
+                        command.Options.Add(ClientTimezone);
+                        command.Options.Add(Overrides);
+                        command.Options.Add(DynamicVariables);
+                        command.Options.Add(EndUserId);
+                        command.Options.Add(Metadata);
+                        command.Options.Add(LlmExtraBody);
+                        command.Options.Add(ToolEvents);
+          command.Options.Add(Input);
+          command.Options.Add(RequestJson);
+          command.Options.Add(RequestFile);
+          command.Validators.Add(result =>
+          {
+              var hasInput = result.GetResult(Input) is not null;
+              var hasRequestJson = result.GetResult(RequestJson) is not null;
+              var hasRequestFile = result.GetResult(RequestFile) is not null;
+              var specifiedCount = (hasInput ? 1 : 0) + (hasRequestJson ? 1 : 0) + (hasRequestFile ? 1 : 0);
+              if (specifiedCount > 1)
+              {
+                  result.AddError(@"Specify at most one of --input, --request-json, or --request-file.");
+              }
+          });
+
+        command.SetAction(async (ParseResult parseResult, CancellationToken cancellationToken) =>
+            await CliRuntime.RunAsync(async () =>
+            {
+                        var __requestBase = await CliRuntime.ReadRequestOrDefaultAsync<global::FishAudio.AgentSessionCreatePayload>(
+                            parseResult,
+                            Input,
+                            RequestJson,
+                            RequestFile,
+                            global::FishAudio.SourceGenerationContext.Default,
+                            cancellationToken).ConfigureAwait(false);
+                        var origin = parseResult.GetValue(Origin);
+                        var agentId = parseResult.GetRequiredValue(AgentId);
+                        var name = CliRuntime.WasSpecified(parseResult, NameOption) ? parseResult.GetValue(NameOption) : (__requestBase is { } __NameBaseValue ? __NameBaseValue.Name : default);
+                        var clientTimezone = CliRuntime.WasSpecified(parseResult, ClientTimezone) ? parseResult.GetValue(ClientTimezone) : (__requestBase is { } __ClientTimezoneBaseValue ? __ClientTimezoneBaseValue.ClientTimezone : default);
+                        var overrides = CliRuntime.WasSpecified(parseResult, Overrides) ? parseResult.GetValue(Overrides) : (__requestBase is { } __OverridesBaseValue ? __OverridesBaseValue.Overrides : default);
+                        var dynamicVariables = CliRuntime.WasSpecified(parseResult, DynamicVariables) ? parseResult.GetValue(DynamicVariables) : (__requestBase is { } __DynamicVariablesBaseValue ? __DynamicVariablesBaseValue.DynamicVariables : default);
+                        var endUserId = CliRuntime.WasSpecified(parseResult, EndUserId) ? parseResult.GetValue(EndUserId) : (__requestBase is { } __EndUserIdBaseValue ? __EndUserIdBaseValue.EndUserId : default);
+                        var metadata = CliRuntime.WasSpecified(parseResult, Metadata) ? parseResult.GetValue(Metadata) : (__requestBase is { } __MetadataBaseValue ? __MetadataBaseValue.Metadata : default);
+                        var llmExtraBody = CliRuntime.WasSpecified(parseResult, LlmExtraBody) ? parseResult.GetValue(LlmExtraBody) : (__requestBase is { } __LlmExtraBodyBaseValue ? __LlmExtraBodyBaseValue.LlmExtraBody : default);
+                        var toolEvents = CliRuntime.WasSpecified(parseResult, ToolEvents) ? parseResult.GetValue(ToolEvents) : (__requestBase is { } __ToolEventsBaseValue ? __ToolEventsBaseValue.ToolEvents : default);
+                using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
+
+
+                                var response = await client.AgentSessions.AgentsSessionsCreateAsync(
+                                    origin: origin,
+                                    agentId: agentId,
+                                    name: name,
+                                    clientTimezone: clientTimezone,
+                                    overrides: overrides,
+                                    dynamicVariables: dynamicVariables,
+                                    endUserId: endUserId,
+                                    metadata: metadata,
+                                    llmExtraBody: llmExtraBody,
+                                    toolEvents: toolEvents,
+                                    cancellationToken: cancellationToken).ConfigureAwait(false);
+
+
+                                await CliRuntime.WriteResponseAsync(
+                                    parseResult,
+                                    response,
+                                    global::FishAudio.SourceGenerationContext.Default,
+                                    FormatResponse,
+                                    cancellationToken).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false));
+        CustomizeCommand(ref command);
+        return command;
+    }
+}

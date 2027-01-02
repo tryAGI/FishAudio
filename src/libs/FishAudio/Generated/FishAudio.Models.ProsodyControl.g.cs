@@ -4,7 +4,7 @@
 namespace FishAudio
 {
     /// <summary>
-    /// Controls for adjusting the prosody (rhythm and intonation) of generated speech.
+    /// Controls for adjusting the prosody (rhythm and intonation) of generated speech. Free developer models (`s3-pro-free`, `s2.1-pro-free`) only support default speed (1.0) and volume (0.0) and return 400 if custom speed or volume values are passed.
     /// </summary>
     public sealed partial class ProsodyControl
     {

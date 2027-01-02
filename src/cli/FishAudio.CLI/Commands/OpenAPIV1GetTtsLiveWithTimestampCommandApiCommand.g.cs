@@ -10,7 +10,7 @@ internal static partial class OpenAPIV1GetTtsLiveWithTimestampCommandApiCommand
     private static Option<global::FishAudio.GetTtsLiveWithTimestampModel?> Model { get; } = new(
         name: @"--model")
     {
-        Description = @"Specify which TTS model to use. Use `s2.1-pro-free` for the free developer tier. If omitted or set to an unrecognized value, the request falls back to `s2.1-pro`.",
+        Description = @"Specify which TTS model to use. Use `s3-pro-free` for the free developer tier. If omitted or set to an unrecognized value, the request falls back to `s3-pro`.",
     };
 
     static partial void CustomizeCommand(ref Command command);
@@ -32,7 +32,7 @@ instead.
 Send the same headers as any other API call:
 
 - `Authorization: Bearer &lt;your-api-key&gt;`
-- `model: &lt;model&gt;` — optional, defaults to `s2.1-pro`.
+- `model: &lt;model&gt;` — optional, defaults to `s3-pro`.
 
 ## Framing
 
@@ -63,9 +63,13 @@ The inbound protocol is identical to `/v1/tts/live`:
   payload in arrival order to reconstruct the full audio. Note that `audio`
   here is raw MessagePack `bin`, not the base64 string used by the SSE
   endpoint.
-- `finish` — terminal event, with `reason` of `stop` or `error`.
-- `error` — a request-level failure such as an invalid `start` request or a
-  concurrency refusal; the socket closes afterwards.
+- `finish` — ends the session, with `reason` of `stop` or `error`. The
+  socket stays open; send another `start` to run a new session on it.
+- `error` — a request-level failure that ends the session. After a `start`
+  request that fails validation, a missing or unusable voice reference, or
+  another error in what you sent, the session ends but the socket stays
+  open; send another `start`. A concurrency refusal closes the socket, and
+  a server-side failure can close it too.
 
 ## Reading the alignment
 
